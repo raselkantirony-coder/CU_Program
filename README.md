@@ -1,27 +1,23 @@
-# University of Chittagong
+# ইতিহাস বিভাগ, চট্টগ্রাম বিশ্ববিদ্যালয় — ৬০তম হীরক জয়ন্তী ও পুনর্মিলনী (১৯৬৬–২০২৬)
 
 **Developed by [Rasel Kanti Rony](https://raselkantirony-coder.github.io/my-portfolio/)**
 
-A responsive, Bootstrap 5 event registration, SMS OTP verification, online payment gateway (bKash / Nagad / Rocket / SSLCommerz), and exact **A4 Admit Card & Money Receipt** portal built for the University of Chittagong Diamond Jubilee 2026.
-
-## Key Features
-- **Bootstrap 5.3.3 Responsive Architecture** — Desktop, tablet, and mobile ready.
-- **Official CU60 Branding** — Uses official CU crest (`logo.svg`), official 60th Diamond Jubilee banner (`cu60-banner.png`), and CU60 event schedule.
-- **4-Step Registration Wizard**:
-  1. Personal/Academic Details + Drag-and-Drop Passport Photo Upload (auto 3:4 portrait crop) + Built-in Demo Avatars + Up to 4 Guests with live fee calculation.
-  2. Mobile SMS OTP Verification (interactive SMS toast + 1-click Auto-Fill in Demo Mode).
-  3. Payment Gateway Checkout (bKash, Nagad, Rocket, SSLCommerz/Card).
-  4. Instant Confirmation + Confetti Celebration.
-- **Exact A4 Admit Card (210mm x 297mm) & Money Receipt** — Scannable QR code, participant photo, official seals, tear-off kit/meal/cultural tokens, **A4 PDF Download**, **HD PNG Download**, and **Direct A4 Print**.
-- **Swappable API Gateways (`js/config.js` & `js/api-service.js`)** — Switch `DEMO_MODE: false` to connect live SMS (SSL Wireless / BulkSMSBD / GreenWeb / Twilio) and Payment (bKash / Nagad / Rocket / SSLCommerz) backend endpoints.
-
-## Deploy on GitHub Pages
-1. Create a new public repository on GitHub (e.g., `cu60-diamond-jubilee`).
-2. Upload all files inside this folder (`index.html`, `css/`, `js/`, `assets/`, `README.md`) to the repository root.
-3. Go to **Settings -> Pages -> Deploy from a branch -> `main` / `/ (root)` -> Save**.
-4. Your live demo URL will be ready within 1–2 minutes.
-
-## Demo Login Credentials
-- **Mobile:** `01712345678`
-- **Password:** `123456`
-- Or click **"১-ক্লিকে ডেমো লগইন"** inside the Login modal.
+## ক্লায়েন্টের সকল পরিবর্তন ও ফিচার
+1. **অফিশিয়াল লোগো ও রয়্যাল হেরিটেজ থিম:** ইতিহাস বিভাগের মূল লোগো (`assets/images/history-jubilee-logo.png`) এবং এর রয়্যাল স্যাফায়ার ব্লু, অ্যান্টিক গোল্ড ও মেরুন কালার প্যালেট অনুযায়ী সম্পূর্ণ সাইট ডিজাইন করা হয়েছে।
+2. **নিবন্ধন ফি ও প্যাকেজ:**
+   - প্রাক্তন শিক্ষার্থী: **৳ ১,০০০** (হীরক জয়ন্তী সুভ্যেনিয়র ব্যাগ, নাস্তা/দুপুরের খাবার/স্ন্যাকস কুপন, আনন্দ র‍্যালি/স্মৃতিচারণ/সাংস্কৃতিক সন্ধ্যা)
+   - বর্তমান শিক্ষার্থী: **৳ ৫০০** ("ইতিহাস বিভাগে বর্তমানে অধ্যয়নরত নিয়মিত শিক্ষার্থীদের জন্য" — শেষের ২টি পয়েন্ট)
+   - শিক্ষক ও কর্মকর্তা: **৳ ১,০০০** (নাস্তা ও দুপুরের খাবার কুপন, আলোচনা সভা ও সাংস্কৃতিক অনুষ্ঠান সংরক্ষিত আসন)
+   - স্পাউস: **৳ ১,০০০**, সন্তান: **৳ ৫০০** ("অতিথি" শব্দটি সম্পূর্ণ বাদ)
+3. **স্মার্ট রেজিস্ট্রেশন ফর্ম:**
+   - বিভাগ ড্রপডাউন বাদ দেওয়া হয়েছে (ফিক্সড: ইতিহাস বিভাগ, চট্টগ্রাম বিশ্ববিদ্যালয়)
+   - শিক্ষাবর্ষ / ব্যাচ: **১ম থেকে ৬৩তম ব্যাচ** ড্রপডাউন
+   - **বর্তমান কর্মস্থল** অপশন যুক্ত
+   - **পাসপোর্ট ছবি বাধ্যতামূলক** (কোনো ডেমো ছবি নেই)
+   - **সিভি / জীবনবৃত্তান্ত আপলোড** (PDF, DOC, DOCX, Image)
+4. **স্মৃতির দেয়াল ("১৯৬৬ থেকে ২০২৬ — আমাদের ৬০ বছরের গল্প"):** সর্বোচ্চ ১০টি পুরনো ছবি ব্যাচ ও ক্যাপশনসহ সংযুক্ত করার সুবিধা।
+5. **ক্লায়েন্ট লাইভ এডিট মোড + GitHub-এ সরাসরি সেভ:**
+   - লিংকের শেষে `?edit=1` যুক্ত করে ক্লায়েন্টকে দিন (যেমন: `https://yourname.github.io/repo/?edit=1`) অথবা উপরের **ক্লায়েন্ট এডিট মোড** বাটনে ক্লিক করুন।
+   - যেকোনো লেখায় ক্লিক করে সরাসরি এডিট করা যাবে।
+   - **পদ্ধতি ১ (সরাসরি GitHub সেভ):** GitHub Fine-Grained Token (শুধু এই রিপোজিটরির `Contents: Read & Write`) দিয়ে সরাসরি `data/site-content.json` Commit করা যাবে।
+   - **পদ্ধতি ২ (টোকেন ছাড়া):** **JSON সেভ (WhatsApp)** বাটনে ক্লিক করে `site-content.json` ডাউনলোড করে ডেভেলপারকে পাঠালেই ডেভেলপার `data/site-content.json` রিপ্লেস করে দিতে পারবেন।

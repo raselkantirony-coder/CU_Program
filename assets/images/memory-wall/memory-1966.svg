@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001848"/>
+      <stop offset="55%" stop-color="#003974"/>
+      <stop offset="100%" stop-color="#0a5ca8"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c09030"/>
+      <stop offset="50%" stop-color="#f5d77f"/>
+      <stop offset="100%" stop-color="#b88424"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#m1)"/>
+  <rect x="24" y="24" width="752" height="472" rx="18" fill="none" stroke="url(#g1)" stroke-width="3" opacity="0.65"/>
+  <!-- Stylized Open Book & Heritage Arch -->
+  <circle cx="400" cy="215" r="125" fill="#38bdf8" opacity="0.12"/>
+  <path d="M230 330 Q315 260 400 315 Q485 260 570 330 L570 360 Q485 295 400 348 Q315 295 230 360 Z" fill="url(#g1)"/>
+  <path d="M248 312 Q325 245 400 298 Q475 245 552 312 L552 332 Q475 272 400 322 Q325 272 248 332 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- Heritage Dome Silhouette -->
+  <path d="M350 220 L372 115 L428 115 L450 220 Z" fill="none" stroke="#f5d77f" stroke-width="5"/>
+  <circle cx="400" cy="170" r="24" fill="#38bdf8" opacity="0.85"/>
+  <polygon points="400,148 418,170 400,192 382,170" fill="#ffffff" opacity="0.85"/>
+</svg>

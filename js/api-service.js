@@ -1,31 +1,21 @@
 /**
  * ============================================================================
- * CU60 API Service Layer — Swappable SMS OTP, Payment & Auth Gateways
- * Automatically routes to Demo Simulation OR Real Production REST Endpoints
- * based on window.CU60_CONFIG.DEMO_MODE
+ * History Dept. CU60 API Service — Swappable SMS OTP, Payment & Auth Layer
  * ============================================================================
  */
 
-window.CU60ApiService = (function () {
-  const STORAGE_USERS_KEY = "cu60_registered_alumni_v2";
-  const SESSION_KEY = "cu60_active_session_v2";
+window.CUHisApiService = (function () {
+  const STORAGE_USERS_KEY = "cuhis_registered_users_v2";
+  const SESSION_KEY = "cuhis_active_session_v2";
   let pendingOtpMap = {};
 
-  function getConfig() {
-    return window.CU60_CONFIG;
-  }
-
-  function delay(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-  }
-
-  function normalizePhone(phone) {
-    return String(phone || "").replace(/\D/g, "").slice(-11);
-  }
+  const getConfig = () => window.CUHIS_CONFIG;
+  const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+  const normalizePhone = (phone) => String(phone || "").replace(/\D/g, "").slice(-11);
 
   function generateRegId() {
     const rand = Math.floor(10000 + Math.random() * 90000);
-    return `CU60-2026-${rand}`;
+    return `HIS60-2026-${rand}`;
   }
 
   function generateTrxId(gateway) {
@@ -33,13 +23,10 @@ window.CU60ApiService = (function () {
     const prefix = prefixMap[gateway] || "TXN";
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let code = "";
-    for (let i = 0; i < 7; i++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
+    for (let i = 0; i < 7; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
     return `${prefix}${code}`;
   }
 
-  // Seed default demo alumni account so clients can test Login & A4 Admit Card in 1 click
   function getStoredUsers() {
     let users = [];
     try {
@@ -50,24 +37,32 @@ window.CU60ApiService = (function () {
 
     if (!users.some((u) => u.mobile === "01712345678")) {
       users.unshift({
-        regId: "CU60-2026-60184",
+        regId: "HIS60-2026-49106",
         fullNameBn: "ড. তানভীর আহমেদ চৌধুরী",
         fullNameEn: "Dr. Tanvir Ahmed Chowdhury",
         mobile: "01712345678",
-        email: "tanvir.cu@example.com",
+        email: "tanvir.history@example.com",
         password: "123456",
         category: "alumni",
         categoryLabelBn: "প্রাক্তন শিক্ষার্থী (Alumni)",
-        department: "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (CSE)",
-        session: "2014-2015 (49th Batch)",
+        department: window.CUHIS_CONFIG.FIXED_DEPARTMENT,
+        batch: "৪৫তম ব্যাচ",
         hall: "শাহজালাল হল",
         bloodGroup: "O+",
         tshirtSize: "L",
-        occupation: "Senior Software Architect",
-        guestsCount: 1,
-        guestNames: ["নুসরাত জাহান চৌধুরী"],
-        photoDataUrl: "assets/images/demo/avatar-male-1.svg",
-        feeBreakdown: { baseFee: 1500, guestFee: 800, totalAmount: 2300 },
+        occupation: "উপসচিব (BCS প্রশাসন)",
+        workplace: "বাংলাদেশ সচিবালয়, ঢাকা",
+        hasSpouse: true,
+        spouseName: "নুসরাত জাহান চৌধুরী",
+        childrenCount: 1,
+        childrenNames: ["আয়ান আহমেদ চৌধুরী"],
+        photoDataUrl: "assets/images/history-jubilee-logo.png",
+        cvFile: {
+          name: "Dr_Tanvir_Ahmed_CV.pdf",
+          sizeLabel: "245 KB",
+          type: "application/pdf"
+        },
+        feeBreakdown: { baseFee: 1000, spouseFee: 1000, childrenFee: 500, totalAmount: 2500 },
         payment: {
           status: "PAID",
           gateway: "bkash",
@@ -93,14 +88,10 @@ window.CU60ApiService = (function () {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(errText || `HTTP ${res.status}`);
-    }
+    if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
     return res.json();
   }
 
-  // 1. Send SMS OTP
   async function sendOtp(mobile, purpose = "verification") {
     const cfg = getConfig();
     const cleanPhone = normalizePhone(mobile);
@@ -117,40 +108,29 @@ window.CU60ApiService = (function () {
       });
     }
 
-    await delay(650);
+    await delay(600);
     const otp = String(Math.floor(100000 + Math.random() * 900000));
     pendingOtpMap[cleanPhone] = { otp, expiresAt: Date.now() + cfg.SMS_GATEWAY.otpExpirySeconds * 1000 };
-
     return {
       success: true,
       demoMode: true,
       mobile: cleanPhone,
-      otp, // Returned only in DEMO_MODE for the interactive SMS Toast preview
+      otp,
       senderId: cfg.SMS_GATEWAY.senderId,
-      message: `CU60 OTP: ${otp}. চট্টগ্রাম বিশ্ববিদ্যালয় হীরক জয়ন্তী ২০২৬ পোর্টালে আপনার যাচাইকরণ কোড।`
+      message: `ইতিহাস বিভাগ (চবি) হীরক জয়ন্তী OTP: ${otp}। কোডটি কারো সাথে শেয়ার করবেন না।`
     };
   }
 
-  // 2. Verify SMS OTP
   async function verifyOtp(mobile, enteredOtp) {
     const cfg = getConfig();
     const cleanPhone = normalizePhone(mobile);
-
     if (!cfg.DEMO_MODE) {
-      return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.verifyOtp, {
-        mobile: cleanPhone,
-        otp: enteredOtp
-      });
+      return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.verifyOtp, { mobile: cleanPhone, otp: enteredOtp });
     }
-
-    await delay(450);
+    await delay(400);
     const rec = pendingOtpMap[cleanPhone];
-    if (!rec) {
-      throw new Error("প্রথমে OTP কোড পাঠান।");
-    }
-    if (Date.now() > rec.expiresAt) {
-      throw new Error("OTP কোডের মেয়াদ শেষ হয়ে গেছে। আবার পাঠান।");
-    }
+    if (!rec) throw new Error("প্রথমে OTP কোড পাঠান।");
+    if (Date.now() > rec.expiresAt) throw new Error("OTP কোডের মেয়াদ শেষ হয়ে গেছে। আবার পাঠান।");
     if (String(enteredOtp).trim() !== rec.otp) {
       throw new Error("ভুল OTP কোড দিয়েছেন! SMS পপআপ থেকে সঠিক ৬ ডিজিট কোড দিন।");
     }
@@ -158,13 +138,10 @@ window.CU60ApiService = (function () {
     return { success: true, verified: true };
   }
 
-  // 3. Process Payment Gateway (bKash / Nagad / Rocket / SSLCommerz)
   async function processPayment({ gateway, walletNumber, amount, regDraft }) {
     const cfg = getConfig();
     const gwCfg = cfg.PAYMENT_GATEWAYS[gateway];
-    if (!gwCfg || !gwCfg.enabled) {
-      throw new Error("নির্বাচিত পেমেন্ট গেটওয়েটি বর্তমানে সক্রিয় নয়।");
-    }
+    if (!gwCfg || !gwCfg.enabled) throw new Error("নির্বাচিত পেমেন্ট গেটওয়েটি সক্রিয় নয়।");
 
     if (!cfg.DEMO_MODE) {
       const endpoint = gwCfg.createPaymentUrl || gwCfg.initUrl;
@@ -178,17 +155,11 @@ window.CU60ApiService = (function () {
       });
     }
 
-    await delay(1100);
-    const now = new Date();
-    const paidAt = now.toLocaleString("en-GB", {
-      year: "numeric",
-      month: "short",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
+    await delay(1000);
+    const paidAt = new Date().toLocaleString("en-GB", {
+      year: "numeric", month: "short", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: true
     });
-
     return {
       success: true,
       demoMode: true,
@@ -204,111 +175,80 @@ window.CU60ApiService = (function () {
     };
   }
 
-  // 4. Complete Registration & Save User Record
   async function completeRegistration(userRecord) {
     const cfg = getConfig();
     if (!cfg.DEMO_MODE) {
       return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.register, userRecord);
     }
-
-    await delay(400);
+    await delay(350);
     const users = getStoredUsers();
     const cleanPhone = normalizePhone(userRecord.mobile);
     const finalRecord = {
       ...userRecord,
+      department: cfg.FIXED_DEPARTMENT,
       mobile: cleanPhone,
       regId: userRecord.regId || generateRegId(),
       createdAt: new Date().toLocaleString("en-GB", {
-        year: "numeric",
-        month: "short",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
+        year: "numeric", month: "short", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: true
       })
     };
-
     const idx = users.findIndex((u) => u.mobile === cleanPhone);
-    if (idx >= 0) {
-      users[idx] = finalRecord;
-    } else {
-      users.unshift(finalRecord);
-    }
+    if (idx >= 0) users[idx] = finalRecord;
+    else users.unshift(finalRecord);
     saveStoredUsers(users);
     setActiveSession(finalRecord);
     return { success: true, user: finalRecord };
   }
 
-  // 5. Login with Mobile + Password
   async function loginWithPassword(mobile, password) {
     const cfg = getConfig();
     const cleanPhone = normalizePhone(mobile);
     if (!cfg.DEMO_MODE) {
       return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.loginPassword, { mobile: cleanPhone, password });
     }
-
-    await delay(500);
-    const users = getStoredUsers();
-    const found = users.find((u) => u.mobile === cleanPhone);
-    if (!found) {
-      throw new Error("এই মোবাইল নম্বরে কোনো নিবন্ধন পাওয়া যায়নি। নতুন রেজিস্ট্রেশন করুন অথবা ডেমো নম্বর 01712345678 ব্যবহার করুন।");
-    }
-    if (found.password !== password) {
-      throw new Error("পাসওয়ার্ডটি সঠিক নয়! (ডেমো পাসওয়ার্ড: 123456) অথবা মোবাইল OTP দিয়ে লগইন করুন।");
-    }
+    await delay(450);
+    const found = getStoredUsers().find((u) => u.mobile === cleanPhone);
+    if (!found) throw new Error("এই মোবাইল নম্বরে কোনো নিবন্ধন পাওয়া যায়নি। নতুন নিবন্ধন করুন অথবা ডেমো নম্বর 01712345678 ব্যবহার করুন।");
+    if (found.password !== password) throw new Error("পাসওয়ার্ড সঠিক নয়! (ডেমো পাসওয়ার্ড: 123456) অথবা SMS OTP দিয়ে লগইন করুন।");
     setActiveSession(found);
     return { success: true, user: found };
   }
 
-  // 6. Login via Verified OTP
   async function loginWithOtp(mobile, otp) {
     await verifyOtp(mobile, otp);
     const cleanPhone = normalizePhone(mobile);
-    const users = getStoredUsers();
-    const found = users.find((u) => u.mobile === cleanPhone);
-    if (!found) {
-      throw new Error("OTP যাচাই হয়েছে, তবে এই নম্বরে কোনো রেজিস্ট্রেশন নেই। অনুগ্রহ করে রেজিস্ট্রেশন সম্পন্ন করুন।");
-    }
+    const found = getStoredUsers().find((u) => u.mobile === cleanPhone);
+    if (!found) throw new Error("OTP যাচাই হয়েছে, তবে এই নম্বরে কোনো নিবন্ধন নেই।");
     setActiveSession(found);
     return { success: true, user: found };
   }
 
-  // 7. Reset Password via Mobile OTP
   async function resetPasswordByMobile(mobile, otp, newPassword) {
     const cfg = getConfig();
     const cleanPhone = normalizePhone(mobile);
     await verifyOtp(cleanPhone, otp);
-
     if (!cfg.DEMO_MODE) {
-      return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.resetPassword, {
-        mobile: cleanPhone,
-        newPassword
-      });
+      return apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.resetPassword, { mobile: cleanPhone, newPassword });
     }
-
     const users = getStoredUsers();
     const idx = users.findIndex((u) => u.mobile === cleanPhone);
-    if (idx < 0) {
-      throw new Error("এই মোবাইল নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
-    }
+    if (idx < 0) throw new Error("এই মোবাইল নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
     users[idx].password = newPassword;
     saveStoredUsers(users);
     return { success: true };
   }
 
-  // 8. Update Logged-in Alumni Profile & Photo
   async function updateUserProfile(updatedFields) {
     const cfg = getConfig();
     const current = getActiveSession();
     if (!current) throw new Error("অনুগ্রহ করে আগে লগইন করুন।");
-
-    const merged = { ...current, ...updatedFields };
+    const merged = { ...current, ...updatedFields, department: cfg.FIXED_DEPARTMENT };
     if (!cfg.DEMO_MODE) {
       await apiFetch(cfg.API_BASE_URL + cfg.ENDPOINTS.updateProfile, merged);
     } else {
-      await delay(350);
+      await delay(300);
     }
-
     const users = getStoredUsers();
     const idx = users.findIndex((u) => u.mobile === merged.mobile);
     if (idx >= 0) {
@@ -319,35 +259,15 @@ window.CU60ApiService = (function () {
     return { success: true, user: merged };
   }
 
-  function setActiveSession(user) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-  }
-
+  function setActiveSession(user) { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); }
   function getActiveSession() {
-    try {
-      const raw = localStorage.getItem(SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
   }
-
-  function logout() {
-    localStorage.removeItem(SESSION_KEY);
-  }
+  function logout() { localStorage.removeItem(SESSION_KEY); }
 
   return {
-    sendOtp,
-    verifyOtp,
-    processPayment,
-    completeRegistration,
-    loginWithPassword,
-    loginWithOtp,
-    resetPasswordByMobile,
-    updateUserProfile,
-    getActiveSession,
-    logout,
-    getStoredUsers,
-    normalizePhone
+    sendOtp, verifyOtp, processPayment, completeRegistration,
+    loginWithPassword, loginWithOtp, resetPasswordByMobile,
+    updateUserProfile, getActiveSession, logout, normalizePhone
   };
 })();

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001438"/>
+      <stop offset="65%" stop-color="#003b7a"/>
+      <stop offset="100%" stop-color="#c09030"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#m2)"/>
+  <circle cx="635" cy="125" r="56" fill="#f5d77f" opacity="0.85"/>
+  <path d="M0 335 Q180 200 390 295 T800 250 L800 520 L0 520 Z" fill="#06305c" opacity="0.85"/>
+  <path d="M0 375 Q240 270 500 345 T800 315 L800 520 L0 520 Z" fill="#001b42"/>
+  <rect y="415" width="800" height="10" fill="#d8c060"/>
+  <g transform="translate(85, 305)">
+    <rect x="0" y="18" width="205" height="86" rx="14" fill="#8b1822" stroke="#f5d77f" stroke-width="3"/>
+    <rect x="0" y="54" width="205" height="14" fill="#f5d77f"/>
+    <rect x="18" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="66" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="114" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="162" y="30" width="28" height="20" rx="4" fill="#bae6fd"/>
+    <circle cx="42" cy="106" r="13" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+    <circle cx="164" cy="106" r="13" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+
+    <rect x="220" y="18" width="205" height="86" rx="14" fill="#8b1822" stroke="#f5d77f" stroke-width="3"/>
+    <rect x="220" y="54" width="205" height="14" fill="#f5d77f"/>
+    <rect x="238" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="286" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="334" y="30" width="36" height="20" rx="4" fill="#bae6fd"/>
+    <rect x="382" y="30" width="28" height="20" rx="4" fill="#bae6fd"/>
+    <circle cx="262" cy="106" r="13" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+    <circle cx="384" cy="106" r="13" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+
+    <path d="M440 18 H600 Q630 18 640 58 L646 104 H440 Z" fill="#004890" stroke="#f5d77f" stroke-width="3"/>
+    <rect x="440" y="54" width="198" height="14" fill="#f5d77f"/>
+    <polygon points="555,28 612,28 625,50 555,50" fill="#e0f2fe"/>
+    <circle cx="634" cy="84" r="7" fill="#fef08a"/>
+    <circle cx="480" cy="106" r="14" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+    <circle cx="595" cy="106" r="14" fill="#0f172a" stroke="#d8c060" stroke-width="3"/>
+  </g>
+</svg>
