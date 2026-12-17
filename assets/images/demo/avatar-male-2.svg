@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="panjabi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#004b8d"/>
+      <stop offset="100%" stop-color="#0a1d3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="380" fill="url(#bg3)"/>
+  <!-- Panjabi -->
+  <path d="M35 380 C48 282 95 252 150 252 C205 252 252 282 265 380 Z" fill="url(#panjabi)"/>
+  <!-- Panjabi Placket & Gold Trim -->
+  <rect x="142" y="254" width="16" height="90" rx="4" fill="#d4af37" opacity="0.85"/>
+  <circle cx="150" cy="274" r="3" fill="#0a1d3d"/>
+  <circle cx="150" cy="296" r="3" fill="#0a1d3d"/>
+  <circle cx="150" cy="318" r="3" fill="#0a1d3d"/>
+  <!-- Neck -->
+  <rect x="129" y="212" width="42" height="44" rx="14" fill="#cc8d64"/>
+  <!-- Ears -->
+  <ellipse cx="99" cy="156" rx="10" ry="17" fill="#cc8d64"/>
+  <ellipse cx="201" cy="156" rx="10" ry="17" fill="#cc8d64"/>
+  <!-- Face -->
+  <path d="M103 128 C103 82 197 82 197 128 C197 186 179 224 150 224 C121 224 103 186 103 128 Z" fill="#dc9e76"/>
+  <!-- Hair -->
+  <path d="M99 138 C98 84 122 60 150 60 C178 60 202 84 201 138 C192 104 176 92 150 90 C124 92 108 104 99 138 Z" fill="#18181b"/>
+  <!-- Eyebrows & Eyes -->
+  <path d="M119 137 Q131 131 142 136" stroke="#18181b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M158 136 Q169 131 181 137" stroke="#18181b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="131" cy="150" rx="5.5" ry="4.5" fill="#18181b"/>
+  <ellipse cx="169" cy="150" rx="5.5" ry="4.5" fill="#18181b"/>
+  <circle cx="133" cy="148.5" r="1.7" fill="#ffffff"/>
+  <circle cx="171" cy="148.5" r="1.7" fill="#ffffff"/>
+  <!-- Nose & Smile -->
+  <path d="M150 151 L147 173 Q150 176 154 173" stroke="#ab6e49" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+  <path d="M136 190 Q150 202 164 190" stroke="#7c3e29" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

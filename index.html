@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>চট্টগ্রাম বিশ্ববিদ্যালয় — হীরক জয়ন্তী ২০২৬ | CU Diamond Jubilee Portal</title>
+  <meta name="description" content="চট্টগ্রাম বিশ্ববিদ্যালয়ের ৬০ বছর পূর্তি (হীরক জয়ন্তী ২০২৬) অফিশিয়াল রেজিস্ট্রেশন, SMS OTP, বিকাশ পেমেন্ট এবং A4 অ্যাডমিট কার্ড পোর্টাল। Developed by Rasel Kanti Rony.">
+  <meta name="author" content="Rasel Kanti Rony">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+
+  <!-- Google Fonts: Crisp Large Bangla & Modern English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- AOS Scroll Animations -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom Theme & Exact A4 Print Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/a4-print.css">
+</head>
+<body>
+
+  <!-- Global Alert Stack & Celebration Confetti & Print Portal -->
+  <div id="globalAlertStack" class="position-fixed bottom-0 end-0 p-3" style="z-index: 2100; max-width: 420px;"></div>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="printPortalMount" class="d-none"></div>
+
+  <!-- ======================================================================
+       1. TOP EXECUTIVE BAR — EVENT DATE + DEVELOPER MARKETING CREDIT
+       ====================================================================== -->
+  <div class="top-dev-bar py-2">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 small">
+          <span class="badge bg-warning text-dark fw-bold rounded-pill px-2">CU60</span>
+          <span>হীরক জয়ন্তী উদযাপন — <strong>১৮ নভেম্বর ২০২৬</strong> | শুভ উদ্বোধন: সকাল ১০:০০টা</span>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <!-- Developer Branding Pill (Always Visible at Top) -->
+          <a href="https://raselkantirony-coder.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer" class="dev-credit-pill">
+            <span class="dev-pulse-dot"></span>
+            <span>Developed by <strong>Rasel Kanti Rony</strong></span>
+            <i class="bi bi-box-arrow-up-right small"></i>
+          </a>
+          <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" data-bs-toggle="modal" data-bs-target="#apiConfigModal" title="SMS & Payment Gateway API Configuration">
+            <i class="bi bi-sliders me-1"></i>API Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Announcement Ticker -->
+  <div class="notice-ticker-wrap">
+    <div class="notice-ticker-track">
+      <span><i class="bi bi-stars text-warning me-2"></i>চট্টগ্রাম বিশ্ববিদ্যালয়ের গৌরবময় ৬০ বছর পূর্তি — হীরক জয়ন্তী উদযাপন ২০২৬</span>
+      <span><i class="bi bi-phone-vibrate-fill text-warning me-2"></i>মোবাইল নম্বর ও SMS OTP যাচাইয়ের মাধ্যমে তাৎক্ষণিক নিবন্ধন ও লগইন</span>
+      <span><i class="bi bi-wallet2 text-warning me-2"></i>বিকাশ, নগদ, রকেট ও কার্ডের মাধ্যমে নিরাপদ অনলাইন পেমেন্ট এবং তাৎক্ষণিক A4 অ্যাডমিট কার্ড</span>
+      <span><i class="bi bi-calendar-check-fill text-warning me-2"></i>অনুষ্ঠানস্থল: কেন্দ্রীয় খেলার মাঠ, চট্টগ্রাম বিশ্ববিদ্যালয় | যোগাযোগ: cu_60@cu.ac.bd</span>
+      <!-- Duplicate for seamless infinite loop -->
+      <span><i class="bi bi-stars text-warning me-2"></i>চট্টগ্রাম বিশ্ববিদ্যালয়ের গৌরবময় ৬০ বছর পূর্তি — হীরক জয়ন্তী উদযাপন ২০২৬</span>
+      <span><i class="bi bi-phone-vibrate-fill text-warning me-2"></i>মোবাইল নম্বর ও SMS OTP যাচাইয়ের মাধ্যমে তাৎক্ষণিক নিবন্ধন ও লগইন</span>
+      <span><i class="bi bi-wallet2 text-warning me-2"></i>বিকাশ, নগদ, রকেট ও কার্ডের মাধ্যমে নিরাপদ অনলাইন পেমেন্ট এবং তাৎক্ষণিক A4 অ্যাডমিট কার্ড</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. STICKY GLASSMORPHIC BOOTSTRAP 5 NAVBAR
+       ====================================================================== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top cu-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <span class="cu-logo-box">
+          <img src="assets/images/logo.svg" alt="University of Chittagong Logo">
+        </span>
+        <div>
+          <div class="fw-bold text-dark lh-1" style="font-size:1.15rem;">চট্টগ্রাম বিশ্ববিদ্যালয়</div>
+          <div class="small text-primary fw-semibold font-en" style="font-size:0.78rem;">Diamond Jubilee 2026 • CU60</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#cuNavMenu" aria-controls="cuNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="cuNavMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#top">হোম</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plansSection">প্যাকেজ ও ফি</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scheduleSection">অনুষ্ঠানক্রম</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallerySection">ক্যাম্পাস গ্যালারি</a></li>
+          <li class="nav-item"><a class="nav-link" href="#registerSection">অনলাইন রেজিস্ট্রেশন</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faqSection">জিজ্ঞাসা</a></li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" id="navLoginBtn" class="btn btn-outline-primary fw-bold rounded-3 px-3" data-bs-toggle="modal" data-bs-target="#authModal">
+            <i class="bi bi-box-arrow-in-right me-1"></i>অ্যালামনাই লগইন
+          </button>
+          <a href="#alumniDashboardSection" id="navDashboardBtn" class="btn btn-success fw-bold rounded-3 px-3 d-none">
+            <i class="bi bi-person-badge-fill me-1"></i>আমার অ্যাডমিট কার্ড
+          </a>
+          <a href="#registerSection" class="btn btn-cu-crimson px-3 py-2">
+            <i class="bi bi-pencil-square me-1"></i>নিবন্ধন করুন
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       3. OFFICIAL CU60 DIAMOND JUBILEE BANNER STRIP
+       ====================================================================== -->
+  <section id="top" class="official-banner-section py-3 py-md-4">
+    <div class="container text-center">
+      <img src="assets/images/cu60-banner.png" alt="Chittagong University Diamond Jubilee 1966-2026 Official Banner" class="official-banner-img">
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. ANIMATED ROYAL HERO SECTION + LIVE COUNTDOWN
+       ====================================================================== -->
+  <section class="hero-section py-5">
+    <canvas id="diamondCanvas"></canvas>
+    <div class="container hero-content py-3 py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7" data-aos="fade-right">
+          <div class="hero-badge mb-3">
+            <i class="bi bi-gem text-warning"></i>
+            <span>চট্টগ্রাম বিশ্ববিদ্যালয় দিবস • ১৯৬৬ — ২০২৬ (৬০ বছর পূর্তি)</span>
+          </div>
+          <h1 class="hero-title mb-3">
+            হীরক জয়ন্তী <span class="text-gold-gradient">উদযাপন ২০২৬</span><br>
+            স্মৃতি ও গৌরবের মহামিলনমেলা
+          </h1>
+          <p class="hero-subtitle mb-4">
+            স্বাগতম বিশিষ্ট প্রাক্তন শিক্ষার্থী, বর্তমান শিক্ষার্থী, শিক্ষক ও অতিথিবৃন্দ! মাত্র কয়েক মিনিটে নিজের ছবি যুক্ত করে নিবন্ধন করুন, মোবাইল SMS OTP যাচাই ও বিকাশ/নগদ পেমেন্ট সম্পন্ন করে তাৎক্ষণিক <strong>A4 অফিশিয়াল অ্যাডমিট কার্ড</strong> ডাউনলোড করুন।
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#registerSection" class="btn btn-cu-gold btn-lg">
+              <i class="bi bi-rocket-takeoff-fill me-2"></i>এখনই রেজিস্ট্রেশন করুন
+            </a>
+            <button type="button" class="btn btn-glass btn-lg" data-bs-toggle="modal" data-bs-target="#authModal">
+              <i class="bi bi-file-earmark-pdf-fill me-2"></i>লগইন / A4 অ্যাডমিট কার্ড
+            </button>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 small text-white-50">
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>সর্বোচ্চ ৪ জন অতিথি যুক্ত করার সুবিধা</span>
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>রিয়েল-টাইম SMS OTP ও বিকাশ চেকআউট</span>
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>QR কোডসহ A4 প্রিন্ট রেডি পাস</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="hero-glass-panel">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <span class="badge bg-danger rounded-pill px-3 py-1 mb-1">লাইভ কাউন্টডাউন</span>
+                <h4 class="fw-bold mb-0 text-white">হীরক জয়ন্তী মহোৎসব</h4>
+              </div>
+              <div class="text-end small text-warning fw-semibold">
+                ১৮ নভেম্বর ২০২৬<br>সকাল ১০:০০টা
+              </div>
+            </div>
+
+            <div class="row g-2 mb-4">
+              <div class="col-3">
+                <div class="countdown-box">
+                  <div id="cdDays" class="countdown-num">২৮</div>
+                  <div class="countdown-lbl">দিন</div>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box">
+                  <div id="cdHours" class="countdown-num">০৭</div>
+                  <div class="countdown-lbl">ঘণ্টা</div>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box">
+                  <div id="cdMinutes" class="countdown-num">৪২</div>
+                  <div class="countdown-lbl">মিনিট</div>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box">
+                  <div id="cdSeconds" class="countdown-num">০০</div>
+                  <div class="countdown-lbl">সেকেন্ড</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick 1-Click Client Preview Card -->
+            <div class="p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25">
+              <div class="d-flex align-items-center gap-3">
+                <img src="assets/images/demo/avatar-male-1.svg" alt="Demo Alumni" class="rounded-3 border border-2 border-warning" style="width:54px;height:66px;object-fit:cover;">
+                <div class="flex-grow-1">
+                  <div class="small text-warning fw-bold">তাৎক্ষণিক ডেমো পোর্টাল টেস্ট করুন</div>
+                  <div class="small text-white-50">মোবাইল: <strong class="text-white font-en">01712345678</strong> | পাস: <strong class="text-white font-en">123456</strong></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-warning fw-bold rounded-3 px-3" data-bs-toggle="modal" data-bs-target="#authModal">
+                  লগইন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. UNIVERSITY PRIDE STATS STRIP
+       ====================================================================== -->
+  <section class="py-4" style="margin-top:-26px; position:relative; z-index:5;">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+          <div class="stat-card text-center">
+            <div class="stat-value">৬০ বছর</div>
+            <div class="fw-bold text-secondary">গৌরবময় ঐতিহ্য (১৯৬৬-২০২৬)</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
+          <div class="stat-card text-center">
+            <div class="stat-value">৫০,০০০+</div>
+            <div class="fw-bold text-secondary">প্রাক্তন ও বর্তমান শিক্ষার্থী</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+          <div class="stat-card text-center">
+            <div class="stat-value">৫৪+</div>
+            <div class="fw-bold text-secondary">বিভাগ ও ইনস্টিটিউট</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+          <div class="stat-card text-center">
+            <div class="stat-value">২,১০০ একর</div>
+            <div class="fw-bold text-secondary">সবুজ পাহাড়ি ক্যাম্পাস</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. REGISTRATION FEE PLANS & GUEST ALLOWANCE
+       ====================================================================== -->
+  <section id="plansSection" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-kicker mb-2"><i class="bi bi-ticket-perforated-fill"></i> নিবন্ধন প্যাকেজ ও ফি</span>
+        <h2 class="section-title mb-2">সকল ক্যাটাগরির জন্য নিবন্ধন প্ল্যান</h2>
+        <p class="text-secondary fs-5 mx-auto" style="max-width:680px;">
+          আপনার উপযুক্ত ক্যাটাগরি নির্বাচন করুন। প্রতিটি রেজিস্ট্রেশনের সাথে সর্বোচ্চ <strong>৪ জন অতিথি</strong> (প্রতি অতিথি ৳ ৮০০) যুক্ত করা যাবে।
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Plan 1: Alumni -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="plan-card featured h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-primary rounded-pill px-3 py-2">সর্বাধিক জনপ্রিয়</span>
+              <i class="bi bi-mortarboard-fill fs-3 text-primary"></i>
+            </div>
+            <h4 class="fw-bold mb-1">প্রাক্তন শিক্ষার্থী (Alumni)</h4>
+            <p class="text-muted small mb-3">দেশ ও বিদেশের সকল ব্যাচের প্রাক্তন শিক্ষার্থীদের জন্য</p>
+            <div class="plan-price font-en mb-3">৳ 1,500 <span class="fs-6 text-muted fw-normal">/ জন</span></div>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-4 flex-grow-1">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>অফিশিয়াল A4 অ্যাডমিট কার্ড ও QR গেট পাস</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>হীরক জয়ন্তী স্মারক কিট, প্রিমিয়াম টি-শার্ট ও ব্যাগ</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>সকালের নাস্তা, দুপুরের খাবার ও স্ন্যাকস কুপন</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>আনন্দ র‍্যালি, স্মৃতিচারণ ও সাংস্কৃতিক সন্ধ্যা এন্ট্রি</li>
+            </ul>
+            <button type="button" class="btn btn-cu-primary w-100 py-2" data-select-plan="alumni">
+              অ্যালামনাই হিসেবে নিবন্ধন করুন <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Plan 2: Current Student -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="plan-card h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-success rounded-pill px-3 py-2">শিক্ষার্থী ছাড়</span>
+              <i class="bi bi-backpack2-fill fs-3 text-success"></i>
+            </div>
+            <h4 class="fw-bold mb-1">বর্তমান শিক্ষার্থী (Student)</h4>
+            <p class="text-muted small mb-3">চট্টগ্রাম বিশ্ববিদ্যালয়ে অধ্যয়নরত নিয়মিত শিক্ষার্থীদের জন্য</p>
+            <div class="plan-price font-en mb-3">৳ 600 <span class="fs-6 text-muted fw-normal">/ জন</span></div>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-4 flex-grow-1">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>ডিজিটাল A4 অ্যাডমিট কার্ড ও QR পাস</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>হীরক জয়ন্তী অফিশিয়াল টি-শার্ট ও ক্যাপ</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>সকালের নাস্তা ও দুপুরের খাবার কুপন</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>আনন্দ র‍্যালি ও কনসার্ট প্রবেশাধিকার</li>
+            </ul>
+            <button type="button" class="btn btn-outline-primary fw-bold w-100 py-2 rounded-3" data-select-plan="student">
+              শিক্ষার্থী হিসেবে নিবন্ধন করুন <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Plan 3: Faculty & Staff -->
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="plan-card h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-warning text-dark rounded-pill px-3 py-2">সম্মানিত সদস্য</span>
+              <i class="bi bi-award-fill fs-3 text-warning"></i>
+            </div>
+            <h4 class="fw-bold mb-1">শিক্ষক ও কর্মকর্তা (Faculty)</h4>
+            <p class="text-muted small mb-3">বিশ্ববিদ্যালয়ের সম্মানিত শিক্ষকমণ্ডলী ও কর্মকর্তাবৃন্দের জন্য</p>
+            <div class="plan-price font-en mb-3">৳ 1,200 <span class="fs-6 text-muted fw-normal">/ জন</span></div>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-4 flex-grow-1">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>ভিআইপি A4 অ্যাডমিট কার্ড ও QR পাস</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>বিশেষ স্মারক ক্রেস্ট, কিট ও টি-শার্ট</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>অতিথি আপ্যায়ন ও প্রিমিয়াম লাঞ্চ কুপন</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>আলোচনা সভা ও সাংস্কৃতিক অনুষ্ঠান সংরক্ষিত আসন</li>
+            </ul>
+            <button type="button" class="btn btn-outline-primary fw-bold w-100 py-2 rounded-3" data-select-plan="faculty">
+              শিক্ষক/কর্মকর্তা নিবন্ধন <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. OFFICIAL EVENT SCHEDULE (EXACT CU60 PROGRAM)
+       ====================================================================== -->
+  <section id="scheduleSection" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-kicker mb-2"><i class="bi bi-calendar2-week-fill"></i> অনুষ্ঠানক্রম</span>
+        <h2 class="section-title mb-2">হীরক জয়ন্তী উদযাপন — ১৮ নভেম্বর ২০২৬</h2>
+        <p class="text-secondary fs-5">সকাল থেকে সন্ধ্যা পর্যন্ত উৎসবমুখর দিনব্যাপী আয়োজন</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#16a34a,#15803d);">০১</div>
+            <div>
+              <span class="badge bg-success-subtle text-success mb-1">সকাল ১০:০০টা</span>
+              <h5 class="fw-bold mb-1">শুভ উদ্বোধন</h5>
+              <p class="text-secondary mb-0">বেলুন ও পায়রা উড়িয়ে এবং জাতীয় সংগীত পরিবেশনের মাধ্যমে হীরক জয়ন্তীর আনুষ্ঠানিক উদ্বোধন।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#0056a3,#0284c7);">০২</div>
+            <div>
+              <span class="badge bg-primary-subtle text-primary mb-1">উদ্বোধন পরবর্তী</span>
+              <h5 class="fw-bold mb-1">আনন্দ র‍্যালি</h5>
+              <p class="text-secondary mb-0">শহীদ মিনার চত্বর – অগ্রণী ব্যাংক মোড় – নিরাপত্তা স্তম্ভ মোড় – কেন্দ্রীয় খেলার মাঠ।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#f59e0b,#d97706);">০৩</div>
+            <div>
+              <span class="badge bg-warning-subtle text-warning-emphasis mb-1">সকাল ১০:৩০টা</span>
+              <h5 class="fw-bold mb-1">কেক কাটা</h5>
+              <p class="text-secondary mb-0">অনুষ্ঠানস্থলে বিশ্ববিদ্যালয়ের ৬০ বছর পূর্তি উপলক্ষে বিশেষ হীরক জয়ন্তী কেক কাটা উৎসব।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="180">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);">০৪</div>
+            <div>
+              <span class="badge text-bg-light border text-primary mb-1">সকাল ১১:০০টা – দুপুর ১২:৩০টা</span>
+              <h5 class="fw-bold mb-1">আলোচনা সভা</h5>
+              <p class="text-secondary mb-0">বিশিষ্ট শিক্ষাবিদ, আমন্ত্রিত অতিথি ও বিশ্ববিদ্যালয় প্রশাসনের অংশগ্রহণে মূল আলোচনা সভা।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="240">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#db2777,#be185d);">০৫</div>
+            <div>
+              <span class="badge bg-danger-subtle text-danger mb-1">দুপুর ১২:৩০টা – দুপুর ২:০০টা</span>
+              <h5 class="fw-bold mb-1">স্মৃতিচারণ</h5>
+              <p class="text-secondary mb-0">প্রবীণ ও নবীন প্রাক্তন শিক্ষার্থীদের শাটল ট্রেন, হল ও ক্যাম্পাস জীবনের আবেগঘন স্মৃতিচারণ।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="schedule-item h-100 d-flex gap-3 align-items-start">
+            <div class="schedule-num" style="background:linear-gradient(135deg,#e11d2e,#991b1b);">০৬</div>
+            <div>
+              <span class="badge bg-danger-subtle text-danger mb-1">বিকাল ৩:০০টা</span>
+              <h5 class="fw-bold mb-1">সাংস্কৃতিক অনুষ্ঠান</h5>
+              <p class="text-secondary mb-0">কেন্দ্রীয় খেলার মাঠ, চট্টগ্রাম বিশ্ববিদ্যালয়ে জমকালো লাইভ কনসার্ট ও সাংস্কৃতিক সন্ধ্যা।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. CAMPUS PHOTO GALLERY (DEMO PHOTOS + LIVE CUSTOM PHOTO UPLOAD)
+       ====================================================================== -->
+  <section id="gallerySection" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" data-aos="fade-up">
+        <div>
+          <span class="section-kicker mb-2"><i class="bi bi-images"></i> ফটো গ্যালারি ও ক্যাম্পাস স্মৃতি</span>
+          <h2 class="section-title mb-0">চট্টগ্রাম বিশ্ববিদ্যালয়ের ঐতিহ্য ও উৎসব</h2>
+        </div>
+        <div>
+          <input type="file" id="galleryCustomPhotoInput" accept="image/*" class="d-none">
+          <label for="galleryCustomPhotoInput" class="btn btn-outline-primary fw-bold rounded-3 px-4 py-2 cursor-pointer" style="cursor:pointer;">
+            <i class="bi bi-cloud-arrow-up-fill me-2"></i>ক্যাম্পাস ফটো আপলোড করুন
+          </label>
+        </div>
+      </div>
+
+      <div id="campusGalleryGrid" class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="0">
+          <div class="gallery-card" data-gallery-src="assets/images/gallery/cu-shuttle-train.svg" data-gallery-title="ঐতিহ্যবাহী শাটল ট্রেন" data-gallery-desc="বিশ্বের একমাত্র বিশ্ববিদ্যালয় শাটল ট্রেন — ৬০ বছরের প্রাণ ও আবেগ">
+            <img src="assets/images/gallery/cu-shuttle-train.svg" alt="CU Shuttle Train">
+            <div class="gallery-overlay">
+              <span class="badge bg-warning text-dark align-self-start mb-2">আইকনিক</span>
+              <h5 class="fw-bold mb-1">ঐতিহ্যবাহী শাটল ট্রেন</h5>
+              <small class="text-white-50">৬০ বছরের ক্যাম্পাস স্মৃতির প্রাণ</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="80">
+          <div class="gallery-card" data-gallery-src="assets/images/gallery/cu-shaheed-minar.svg" data-gallery-title="শহীদ মিনার চত্বর ও র‍্যালি" data-gallery-desc="সকাল ১০:০০টায় এখান থেকেই হীরক জয়ন্তীর আনন্দ র‍্যালির শুভ সূচনা">
+            <img src="assets/images/gallery/cu-shaheed-minar.svg" alt="CU Shaheed Minar">
+            <div class="gallery-overlay">
+              <span class="badge bg-danger align-self-start mb-2">উদ্বোধনী র‍্যালি</span>
+              <h5 class="fw-bold mb-1">শহীদ মিনার চত্বর</h5>
+              <small class="text-white-50">আনন্দ র‍্যালির সূচনাস্থল</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="160">
+          <div class="gallery-card" data-gallery-src="assets/images/gallery/cu-central-field.svg" data-gallery-title="কেন্দ্রীয় খেলার মাঠ — মূল মঞ্চ" data-gallery-desc="আলোচনা সভা, স্মৃতিচারণ ও প্রাক্তন শিক্ষার্থীদের মহামিলনমেলার মূল কেন্দ্র">
+            <img src="assets/images/gallery/cu-central-field.svg" alt="CU Central Playground">
+            <div class="gallery-overlay">
+              <span class="badge bg-info text-dark align-self-start mb-2">মূল ভেন্যু</span>
+              <h5 class="fw-bold mb-1">কেন্দ্রীয় খেলার মাঠ</h5>
+              <small class="text-white-50">আলোচনা সভা ও মিলনমেলা</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="240">
+          <div class="gallery-card" data-gallery-src="assets/images/gallery/cu-cultural-night.svg" data-gallery-title="বর্ণাঢ্য সাংস্কৃতিক সন্ধ্যা" data-gallery-desc="বিকাল ৩:০০টা থেকে জনপ্রিয় ব্যান্ড, কনসার্ট ও আতশবাজির ঝলকানি">
+            <img src="assets/images/gallery/cu-cultural-night.svg" alt="CU Cultural Night">
+            <div class="gallery-overlay">
+              <span class="badge bg-primary align-self-start mb-2">বিকাল ৩:০০টা</span>
+              <h5 class="fw-bold mb-1">সাংস্কৃতিক সন্ধ্যা</h5>
+              <small class="text-white-50">লাইভ কনসার্ট ও উৎসব</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       9. PREMIUM 4-STEP ONLINE REGISTRATION WIZARD
+          (Details & Photo -> SMS OTP -> bKash/Nagad/Rocket Payment -> Success)
+       ====================================================================== -->
+  <section id="registerSection" class="py-5 bg-white border-top">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-kicker mb-2"><i class="bi bi-person-plus-fill"></i> স্মার্ট অনলাইন রেজিস্ট্রেশন</span>
+        <h2 class="section-title mb-2">৪ সহজ ধাপে নিবন্ধন ও অ্যাডমিট কার্ড সংগ্রহ</h2>
+        <p class="text-secondary fs-5">তথ্য ও পাসপোর্ট ছবি দিন ➔ SMS OTP যাচাই করুন ➔ বিকাশ/নগদে পেমেন্ট করুন ➔ A4 অ্যাডমিট কার্ড পান</p>
+      </div>
+
+      <div class="premium-card p-3 p-md-5 mx-auto" style="max-width: 1020px;" data-aos="fade-up">
+        <!-- Stepper Progress -->
+        <div class="wizard-steps">
+          <div class="wizard-step-item active" data-step="1">
+            <div class="wizard-step-circle">১</div>
+            <div class="wizard-step-label">তথ্য ও ছবি</div>
+          </div>
+          <div class="wizard-step-item" data-step="2">
+            <div class="wizard-step-circle">২</div>
+            <div class="wizard-step-label">SMS OTP যাচাই</div>
+          </div>
+          <div class="wizard-step-item" data-step="3">
+            <div class="wizard-step-circle">৩</div>
+            <div class="wizard-step-label">বিকাশ / পেমেন্ট</div>
+          </div>
+          <div class="wizard-step-item" data-step="4">
+            <div class="wizard-step-circle">৪</div>
+            <div class="wizard-step-label">A4 অ্যাডমিট কার্ড</div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 1: FORM & PHOTO UPLOAD ==================== -->
+        <div class="wizard-pane" data-step="1">
+          <form id="regStep1Form" novalidate>
+            <div class="row g-4">
+              <!-- Left Column: Form Fields -->
+              <div class="col-lg-8">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="regNameBn" class="form-label">পূর্ণ নাম (বাংলায়) <span class="text-danger">*</span></label>
+                    <input type="text" id="regNameBn" class="form-control" placeholder="যেমন: রাসেল কান্তি রনি" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regNameEn" class="form-label">Full Name (English) <span class="text-danger">*</span></label>
+                    <input type="text" id="regNameEn" class="form-control font-en" placeholder="e.g. Rasel Kanti Rony" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="regMobile" class="form-label">মোবাইল নম্বর (SMS OTP যাবে) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text fw-bold bg-light font-en">+88</span>
+                      <input type="tel" id="regMobile" class="form-control font-en" placeholder="017XXXXXXXX" maxlength="11" required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regEmail" class="form-label">ইমেইল ঠিকানা <span class="text-danger">*</span></label>
+                    <input type="email" id="regEmail" class="form-control font-en" placeholder="name@example.com" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="regCategory" class="form-label">অংশগ্রহণকারীর ক্যাটাগরি <span class="text-danger">*</span></label>
+                    <select id="regCategory" class="form-select" required>
+                      <option value="alumni">প্রাক্তন শিক্ষার্থী (Alumni) — ৳ ১,৫০০</option>
+                      <option value="student">বর্তমান শিক্ষার্থী (Student) — ৳ ৬০০</option>
+                      <option value="faculty">শিক্ষক ও কর্মকর্তা (Faculty/Staff) — ৳ ১,২০০</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regDepartment" class="form-label">বিভাগ / ইনস্টিটিউট <span class="text-danger">*</span></label>
+                    <select id="regDepartment" class="form-select" required></select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="regSession" class="form-label">শিক্ষাবর্ষ / ব্যাচ <span class="text-danger">*</span></label>
+                    <input type="text" id="regSession" class="form-control font-en" placeholder="e.g. 2015-2016 (50th Batch)" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regHall" class="form-label">আবাসিক হল <span class="text-danger">*</span></label>
+                    <select id="regHall" class="form-select" required></select>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="regBlood" class="form-label">রক্তের গ্রুপ</label>
+                    <select id="regBlood" class="form-select font-en">
+                      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                      <option selected>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="regTshirt" class="form-label">টি-শার্ট সাইজ <span class="text-danger">*</span></label>
+                    <select id="regTshirt" class="form-select font-en" required>
+                      <option value="S">S (Small)</option>
+                      <option value="M">M (Medium)</option>
+                      <option value="L" selected>L (Large)</option>
+                      <option value="XL">XL (Extra Large)</option>
+                      <option value="XXL">XXL</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="regGuestsCount" class="form-label">সঙ্গী / অতিথি সংখ্যা</label>
+                    <select id="regGuestsCount" class="form-select">
+                      <option value="0" selected>কোনো অতিথি নেই (০)</option>
+                      <option value="1">১ জন অতিথি (+৳ ৮০০)</option>
+                      <option value="2">২ জন অতিথি (+৳ ১,৬০০)</option>
+                      <option value="3">৩ জন অতিথি (+৳ ২,৪০০)</option>
+                      <option value="4">৪ জন অতিথি (+৳ ৩,২০০)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12" id="guestNamesContainer"></div>
+
+                  <div class="col-md-6">
+                    <label for="regOccupation" class="form-label">বর্তমান পেশা / প্রতিষ্ঠান</label>
+                    <input type="text" id="regOccupation" class="form-control" placeholder="যেমন: IT Administrator / Software Engineer">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regPassword" class="form-label">পোর্টাল পাসওয়ার্ড সেট করুন <span class="text-danger">*</span></label>
+                    <input type="password" id="regPassword" class="form-control font-en" minlength="4" placeholder="ন্যূনতম ৪ অক্ষরের পাসওয়ার্ড" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Passport Photo Upload + Demo Photo Picker + Live Fee Box -->
+              <div class="col-lg-4 d-flex flex-column gap-3">
+                <div class="photo-dropzone" id="regPhotoDropzone">
+                  <input type="file" id="regPhotoInput" accept="image/jpeg,image/png,image/webp" class="d-none">
+                  <div class="passport-preview-box mb-3">
+                    <img id="regPhotoPreview" src="assets/images/demo/avatar-male-1.svg" alt="Passport Preview">
+                  </div>
+                  <div class="fw-bold text-primary mb-1"><i class="bi bi-camera-fill me-1"></i>আপনার পাসপোর্ট ছবি আপলোড করুন</div>
+                  <div class="small text-muted">ক্লিক করুন অথবা ছবি টেনে এনে ছাড়ুন (অটো পাসপোর্ট সাইজে ক্রপ হবে)</div>
+                </div>
+
+                <!-- Built-in Demo Avatars for Quick Testing -->
+                <div class="p-3 bg-light rounded-4 border text-center">
+                  <div class="small fw-bold text-secondary mb-2">অথবা ডেমো ফটো নির্বাচন করুন:</div>
+                  <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="demo-avatar-btn selected" data-src="assets/images/demo/avatar-male-1.svg" title="ডেমো ফটো ১">
+                      <img src="assets/images/demo/avatar-male-1.svg" alt="Demo 1">
+                    </button>
+                    <button type="button" class="demo-avatar-btn" data-src="assets/images/demo/avatar-female-1.svg" title="ডেমো ফটো ২">
+                      <img src="assets/images/demo/avatar-female-1.svg" alt="Demo 2">
+                    </button>
+                    <button type="button" class="demo-avatar-btn" data-src="assets/images/demo/avatar-male-2.svg" title="ডেমো ফটো ৩">
+                      <img src="assets/images/demo/avatar-male-2.svg" alt="Demo 3">
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Fee Calculator Card -->
+                <div class="p-3 rounded-4 text-white" style="background:linear-gradient(135deg,#0a1b36,#0056a3);">
+                  <div class="small text-warning fw-bold mb-2"><i class="bi bi-calculator-fill me-1"></i>নিবন্ধন ফি হিসাব</div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>মূল নিবন্ধন ফি:</span>
+                    <strong id="feeSummaryBase" class="font-en">৳ 1,500</strong>
+                  </div>
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span>অতিথি ফি:</span>
+                    <strong id="feeSummaryGuests" class="font-en">0 জন × ৳ 800 = ৳ 0</strong>
+                  </div>
+                  <div class="border-top border-white border-opacity-25 pt-2 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">সর্বমোট পরিশোধযোগ্য:</span>
+                    <span id="feeSummaryTotal" class="fs-4 fw-bold text-warning font-en">৳ 1,500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+              <button type="submit" id="step1NextBtn" class="btn btn-cu-primary btn-lg px-5">
+                পরবর্তী ধাপ: SMS OTP যাচাই <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ==================== STEP 2: SMS OTP VERIFICATION ==================== -->
+        <div class="wizard-pane d-none" data-step="2">
+          <div class="text-center mx-auto py-3" style="max-width:540px;">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-3" style="width:74px;height:74px;">
+              <i class="bi bi-chat-square-text-fill fs-1"></i>
+            </div>
+            <h3 class="fw-bold mb-2">মোবাইল SMS OTP যাচাই করুন</h3>
+            <p class="text-secondary mb-4">
+              আপনার <strong id="otpTargetPhoneLabel" class="text-primary font-en">017XXXXXXXX</strong> নম্বরে ৬ ডিজিটের ভেরিফিকেশন কোড পাঠানো হয়েছে। স্ক্রিনের উপরে আসা SMS পপআপ থেকে <strong>অটো-ফিল</strong> করতে পারেন।
+            </p>
+
+            <div id="regOtpBoxes" class="otp-input-group mb-4">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+              <input type="text" class="otp-digit font-en" maxlength="1" inputmode="numeric">
+            </div>
+
+            <div class="mb-4">
+              <button type="button" id="resendRegOtpBtn" class="btn btn-link text-decoration-none fw-bold">OTP আবার পাঠান</button>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <button type="button" id="backToStep1Btn" class="btn btn-outline-secondary rounded-3 px-4 py-2">
+                <i class="bi bi-arrow-left me-1"></i>তথ্য সংশোধন
+              </button>
+              <button type="button" id="verifyRegOtpBtn" class="btn btn-cu-primary btn-lg px-4">
+                OTP যাচাই করে পেমেন্টে যান <i class="bi bi-credit-card-2-front ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 3: PAYMENT GATEWAY CHECKOUT ==================== -->
+        <div class="wizard-pane d-none" data-step="3">
+          <div class="mb-4">
+            <h4 class="fw-bold mb-1"><i class="bi bi-shield-check text-success me-2"></i>পেমেন্ট মাধ্যম নির্বাচন করুন</h4>
+            <p class="text-secondary small mb-3">বিকাশ, নগদ, রকেট অথবা ভিসা/মাস্টারকার্ড (SSLCommerz) দিয়ে নিরাপদে ফি পরিশোধ করুন।</p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-3">
+                <div class="gw-option active text-center" data-gw="bkash">
+                  <div class="fw-bold fs-5" style="color:#e2136e;">bKash</div>
+                  <div class="small text-muted">বিকাশ পেমেন্ট</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="gw-option text-center" data-gw="nagad">
+                  <div class="fw-bold fs-5" style="color:#f6921e;">Nagad</div>
+                  <div class="small text-muted">নগদ ওয়ালেট</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="gw-option text-center" data-gw="rocket">
+                  <div class="fw-bold fs-5" style="color:#8c3494;">Rocket</div>
+                  <div class="small text-muted">ডাচ-বাংলা রকেট</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="gw-option text-center" data-gw="sslcommerz">
+                  <div class="fw-bold fs-5 text-primary">Card / SSL</div>
+                  <div class="small text-muted">Visa / Mastercard</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="paymentGatewayCheckoutBox"></div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4: REGISTRATION CONFIRMED ==================== -->
+        <div class="wizard-pane d-none" data-step="4">
+          <div class="text-center py-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success mb-3" style="width:86px;height:86px;">
+              <i class="bi bi-patch-check-fill" style="font-size:3rem;"></i>
+            </div>
+            <h2 class="fw-bold text-success mb-2">অভিনন্দন! আপনার নিবন্ধন সফল হয়েছে</h2>
+            <p class="text-secondary fs-5 mb-4">আপনার পেমেন্ট যাচাই সম্পন্ন হয়েছে এবং অফিশিয়াল A4 অ্যাডমিট কার্ড ও মানি রিসিপ্ট প্রস্তুত হয়ে গেছে।</p>
+
+            <div class="row g-3 justify-content-center mb-4 text-start" style="max-width:680px; margin:0 auto;">
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 bg-light border">
+                  <small class="text-muted d-block">রেজিস্ট্রেশন আইডি</small>
+                  <strong id="successRegId" class="font-en text-danger">CU60-2026-00000</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 bg-light border">
+                  <small class="text-muted d-block">TrxID</small>
+                  <strong id="successTrxId" class="font-en text-primary">BKH0000000</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 bg-light border">
+                  <small class="text-muted d-block">পরিশোধিত ফি</small>
+                  <strong id="successPaidAmount" class="font-en text-success">৳ 1,500</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 rounded-4 bg-light border">
+                  <small class="text-muted d-block">পেমেন্ট মাধ্যম</small>
+                  <strong id="successGatewayLabel">bKash</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <button type="button" id="goToDashboardBtn" class="btn btn-cu-gold btn-lg px-5">
+                <i class="bi bi-file-earmark-pdf-fill me-2"></i>A4 অ্যাডমিট কার্ড দেখুন ও ডাউনলোড করুন
+              </button>
+              <button type="button" id="startNewRegBtn" class="btn btn-outline-primary rounded-3 px-4">
+                আরেকটি নিবন্ধন করুন
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. ALUMNI PORTAL DASHBOARD — EXACT A4 ADMIT CARD, RECEIPT & PROFILE
+       ====================================================================== -->
+  <section id="alumniDashboardSection" class="py-5 d-none" style="background:#f1f5f9;">
+    <div class="container">
+      <!-- Dashboard Top Banner -->
+      <div class="dashboard-hero mb-4 shadow-lg">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <img id="dashUserAvatar" src="assets/images/demo/avatar-male-1.svg" alt="User Avatar" class="rounded-4 border border-3 border-warning" style="width:72px;height:86px;object-fit:cover;">
+            <div>
+              <span class="badge bg-success rounded-pill px-3 py-1 mb-1"><i class="bi bi-patch-check-fill me-1"></i>ভেরিফায়েড অ্যালামনাই পোর্টাল</span>
+              <h3 id="dashUserName" class="fw-bold mb-0">অংশগ্রহণকারীর নাম</h3>
+              <div id="dashUserSub" class="text-white-50 small">বিভাগ • সেশন • রেজিস্ট্রেশন আইডি</div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span id="dashTrxBadge" class="badge bg-white text-dark px-3 py-2 rounded-3 font-en fs-6">PAID</span>
+            <button type="button" id="dashLogoutBtn" class="btn btn-outline-light rounded-3 px-3">
+              <i class="bi bi-box-arrow-right me-1"></i>লগআউট
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Navigation Tabs -->
+      <ul class="nav nav-pills gap-2 mb-4 bg-white p-2 rounded-4 shadow-sm d-inline-flex flex-wrap" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active fw-bold rounded-3 px-4" id="dash-tab-admit" data-bs-toggle="pill" data-bs-target="#paneAdmitCard" type="button">
+            <i class="bi bi-person-vcard-fill me-1"></i>A4 অ্যাডমিট কার্ড (Admit Card)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold rounded-3 px-4" id="dash-tab-receipt" data-bs-toggle="pill" data-bs-target="#paneMoneyReceipt" type="button">
+            <i class="bi bi-receipt-cutoff me-1"></i>অফিশিয়াল মানি রিসিপ্ট (A4)
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold rounded-3 px-4" id="dash-tab-profile" data-bs-toggle="pill" data-bs-target="#paneEditProfile" type="button">
+            <i class="bi bi-pencil-square me-1"></i>তথ্য ও ছবি পরিবর্তন করুন
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB 1: EXACT A4 ADMIT CARD -->
+        <div class="tab-pane fade show active" id="paneAdmitCard">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 bg-white p-3 rounded-4 shadow-sm mb-3">
+            <div>
+              <h5 class="fw-bold mb-0 text-dark">অফিশিয়াল A4 অ্যাডমিট কার্ড প্রিভিউ (210mm × 297mm)</h5>
+              <small class="text-muted">নিচের বাটন থেকে সরাসরি হুবহু A4 সাইজে PDF ডাউনলোড বা প্রিন্ট করতে পারবেন।</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btnDownloadAdmitPdf" class="btn btn-cu-crimson px-4 py-2">
+                <i class="bi bi-file-earmark-pdf-fill me-1"></i>A4 PDF ডাউনলোড
+              </button>
+              <button type="button" id="btnDownloadAdmitPng" class="btn btn-cu-primary px-4 py-2">
+                <i class="bi bi-image-fill me-1"></i>HD PNG ডাউনলোড
+              </button>
+              <button type="button" id="btnPrintAdmitA4" class="btn btn-dark fw-bold rounded-3 px-4 py-2">
+                <i class="bi bi-printer-fill me-1"></i>A4 প্রিন্ট করুন
+              </button>
+            </div>
+          </div>
+
+          <div class="a4-viewport-scroll">
+            <div id="a4AdmitSheet" class="a4-sheet"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EXACT A4 OFFICIAL MONEY RECEIPT -->
+        <div class="tab-pane fade" id="paneMoneyReceipt">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 bg-white p-3 rounded-4 shadow-sm mb-3">
+            <div>
+              <h5 class="fw-bold mb-0 text-dark">অফিশিয়াল অনলাইন পেমেন্ট মানি রিসিপ্ট (A4)</h5>
+              <small class="text-muted">বিকাশ/নগদ/রকেট পেমেন্টের ভেরিফায়েড ইনভয়েস।</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btnDownloadReceiptPdf" class="btn btn-cu-crimson px-4 py-2">
+                <i class="bi bi-file-earmark-pdf-fill me-1"></i>রিসিপ্ট A4 PDF
+              </button>
+              <button type="button" id="btnPrintReceiptA4" class="btn btn-dark fw-bold rounded-3 px-4 py-2">
+                <i class="bi bi-printer-fill me-1"></i>প্রিন্ট করুন
+              </button>
+            </div>
+          </div>
+
+          <div class="a4-viewport-scroll">
+            <div id="a4ReceiptSheet" class="a4-sheet"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: EDIT PROFILE & PHOTO -->
+        <div class="tab-pane fade" id="paneEditProfile">
+          <div class="premium-card p-4">
+            <h4 class="fw-bold mb-3">অ্যাডমিট কার্ডের তথ্য ও ছবি আপডেট করুন</h4>
+            <form id="editProfileForm">
+              <div class="row g-4">
+                <div class="col-lg-3 text-center">
+                  <div class="passport-preview-box mb-3">
+                    <img id="editPhotoPreview" src="assets/images/demo/avatar-male-1.svg" alt="Edit Photo">
+                  </div>
+                  <input type="file" id="editPhotoInput" accept="image/*" class="d-none">
+                  <label for="editPhotoInput" class="btn btn-outline-primary btn-sm fw-bold rounded-3 px-3" style="cursor:pointer;">
+                    <i class="bi bi-camera-fill me-1"></i>নতুন ছবি আপলোড
+                  </label>
+                </div>
+                <div class="col-lg-9">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">নাম (বাংলায়)</label>
+                      <input type="text" id="editNameBn" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Full Name (English)</label>
+                      <input type="text" id="editNameEn" class="form-control font-en" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">ইমেইল</label>
+                      <input type="email" id="editEmail" class="form-control font-en">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">বিভাগ / ইনস্টিটিউট</label>
+                      <select id="editDepartment" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">শিক্ষাবর্ষ / ব্যাচ</label>
+                      <input type="text" id="editSession" class="form-control font-en">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">আবাসিক হল</label>
+                      <select id="editHall" class="form-select"></select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label">রক্তের গ্রুপ</label>
+                      <select id="editBlood" class="form-select font-en">
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label">টি-শার্ট</label>
+                      <select id="editTshirt" class="form-select font-en">
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="mt-4">
+                    <button type="submit" class="btn btn-cu-primary px-5">
+                      <i class="bi bi-check2-circle me-1"></i>তথ্য আপডেট করুন
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       11. FAQ ACCORDION SECTION
+       ====================================================================== -->
+  <section id="faqSection" class="py-5 bg-white border-top">
+    <div class="container" style="max-width:860px;">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <span class="section-kicker mb-2"><i class="bi bi-question-circle-fill"></i> সাধারণ জিজ্ঞাসা</span>
+        <h2 class="section-title">আপনার প্রয়োজনীয় প্রশ্নের উত্তর</h2>
+      </div>
+
+      <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden border" id="cuFaqAccordion" data-aos="fade-up">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button fw-bold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              ১. অ্যাডমিট কার্ড কীভাবে A4 পেপারে প্রিন্ট বা ডাউনলোড করব?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#cuFaqAccordion">
+            <div class="accordion-body text-secondary">
+              রেজিস্ট্রেশন ও পেমেন্ট সম্পন্ন হলেই অথবা মোবাইল নম্বর দিয়ে লগইন করলে আপনার ড্যাশবোর্ডে অফিশিয়াল A4 অ্যাডমিট কার্ড (210mm × 297mm) দেখা যাবে। সেখান থেকে সরাসরি <strong>A4 PDF ডাউনলোড</strong>, <strong>HD PNG ডাউনলোড</strong> অথবা <strong>A4 প্রিন্ট</strong> করতে পারবেন।
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-bold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              ২. আমি কি পরিবারের সদস্য বা অতিথি যুক্ত করতে পারব?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#cuFaqAccordion">
+            <div class="accordion-body text-secondary">
+              হ্যাঁ, প্রতিটি নিবন্ধনের সাথে সর্বোচ্চ <strong>৪ জন অতিথি</strong> (জনপ্রতি ৳ ৮০০) যুক্ত করা যাবে। অতিথিদের নাম ও সংখ্যা স্বয়ংক্রিয়ভাবে আপনার A4 অ্যাডমিট কার্ড ও লাঞ্চ কুপনে যুক্ত হয়ে যাবে।
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-bold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              ৩. পাসওয়ার্ড ভুলে গেলে কীভাবে অ্যাকাউন্ট উদ্ধার করব?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#cuFaqAccordion">
+            <div class="accordion-body text-secondary">
+              লগইন পপআপের <strong>"মোবাইল OTP লগইন"</strong> অথবা <strong>"পাসওয়ার্ড রিসেট"</strong> ট্যাবে গিয়ে আপনার নিবন্ধিত মোবাইল নম্বর দিলে SMS-এ ৬ ডিজিটের কোড যাবে, যার মাধ্যমে তাৎক্ষণিক লগইন বা নতুন পাসওয়ার্ড সেট করা যাবে।
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       12. FOOTER + EXECUTIVE DEVELOPER PORTFOLIO SHOWCASE
+       ====================================================================== -->
+  <footer class="cu-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="cu-logo-box">
+              <img src="assets/images/logo.svg" alt="CU Logo">
+            </span>
+            <div>
+              <h5 class="fw-bold text-white mb-0">চট্টগ্রাম বিশ্ববিদ্যালয়</h5>
+              <small class="text-warning font-en">Diamond Jubilee 2026 • CU60</small>
+            </div>
+          </div>
+          <p class="small text-white-50 mb-2">
+            University of Chittagong, Hathazari, Chittagong-4331, Bangladesh.
+          </p>
+          <div class="small">
+            <i class="bi bi-envelope-fill text-warning me-2"></i><a href="mailto:cu_60@cu.ac.bd" class="text-white text-decoration-none font-en">cu_60@cu.ac.bd</a>
+          </div>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="fw-bold text-white mb-3">দ্রুত লিংক</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#plansSection" class="text-white-50 text-decoration-none">নিবন্ধন প্যাকেজ ও ফি</a></li>
+            <li><a href="#scheduleSection" class="text-white-50 text-decoration-none">১৮ নভেম্বর অনুষ্ঠানক্রম</a></li>
+            <li><a href="#registerSection" class="text-white-50 text-decoration-none">অনলাইন রেজিস্ট্রেশন</a></li>
+            <li><a href="#gallerySection" class="text-white-50 text-decoration-none">ক্যাম্পাস ফটো গ্যালারি</a></li>
+          </ul>
+        </div>
+
+        <!-- Developer Marketing Showcase Card -->
+        <div class="col-lg-5">
+          <div class="dev-footer-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge bg-warning text-dark fw-bold rounded-pill px-3">DESIGN &amp; DEVELOPMENT</span>
+              <i class="bi bi-code-slash text-warning fs-5"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-1">Developed by Rasel Kanti Rony</h5>
+            <p class="small text-white-50 mb-3">
+              Web Developer, Front-End &amp; WordPress Specialist • Custom Portals, Payment Gateway &amp; Enterprise Web Solutions.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://raselkantirony-coder.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-cu-gold btn-sm px-3 py-2">
+                <i class="bi bi-globe2 me-1"></i>View Developer Portfolio
+              </a>
+              <button type="button" class="btn btn-outline-light btn-sm rounded-3 px-3" data-bs-toggle="modal" data-bs-target="#apiConfigModal">
+                <i class="bi bi-sliders me-1"></i>Configure APIs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 small text-white-50">
+        <div>Copyright &copy; 2026, University of Chittagong. All Rights Reserved.</div>
+        <div>
+          Crafted with Bootstrap 5 by
+          <a href="https://raselkantirony-coder.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer" class="text-warning fw-bold text-decoration-none">Rasel Kanti Rony</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: ALUMNI LOGIN & MOBILE PASSWORD RESET (Password / OTP / Reset)
+       ====================================================================== -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#0a1b36,#0056a3);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-shield-lock-fill me-2 text-warning"></i>অ্যালামনাই পোর্টাল লগইন</h5>
+            <small class="text-white-50">মোবাইল নম্বর দিয়ে লগইন করে A4 অ্যাডমিট কার্ড সংগ্রহ করুন</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- 1-Click Demo Login Banner -->
+          <div class="alert alert-primary d-flex align-items-center justify-content-between gap-2 rounded-3 py-2 px-3 mb-3">
+            <div class="small">
+              <strong>ডেমো অ্যাকাউন্ট:</strong> <span class="font-en">01712345678</span> / পাস: <span class="font-en">123456</span>
+            </div>
+            <button type="button" id="instantDemoLoginBtn" class="btn btn-primary btn-sm fw-bold rounded-3 text-nowrap">
+              ১-ক্লিকে ডেমো লগইন
+            </button>
+          </div>
+
+          <ul class="nav nav-pills nav-fill bg-light p-1 rounded-3 mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active fw-bold small rounded-3" id="tab-login-pass" data-bs-toggle="pill" data-bs-target="#paneLoginPass" type="button">পাসওয়ার্ড লগইন</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-bold small rounded-3" data-bs-toggle="pill" data-bs-target="#paneLoginOtp" type="button">SMS OTP লগইন</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-bold small rounded-3" data-bs-toggle="pill" data-bs-target="#paneResetPass" type="button">পাসওয়ার্ড রিসেট</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Password Login -->
+            <div class="tab-pane fade show active" id="paneLoginPass">
+              <form id="loginPasswordForm">
+                <div class="mb-3">
+                  <label class="form-label">নিবন্ধিত মোবাইল নম্বর</label>
+                  <input type="tel" id="loginPhone" class="form-control font-en" placeholder="01712345678" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">পাসওয়ার্ড</label>
+                  <input type="password" id="loginPass" class="form-control font-en" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn-cu-primary w-100 py-2">লগইন করুন</button>
+              </form>
+            </div>
+
+            <!-- SMS OTP Login -->
+            <div class="tab-pane fade" id="paneLoginOtp">
+              <form id="loginOtpForm">
+                <div class="mb-3">
+                  <label class="form-label">নিবন্ধিত মোবাইল নম্বর</label>
+                  <div class="input-group">
+                    <input type="tel" id="loginOtpPhone" class="form-control font-en" placeholder="01712345678" required>
+                    <button type="button" id="sendLoginOtpBtn" class="btn btn-outline-primary fw-bold">OTP পাঠান</button>
+                  </div>
+                </div>
+                <div id="loginOtpVerifyWrap" class="d-none">
+                  <div class="mb-3">
+                    <label class="form-label">SMS-এ প্রাপ্ত ৬ ডিজিট OTP</label>
+                    <input type="text" id="loginOtpCode" class="form-control font-en text-center fs-5 fw-bold" maxlength="6" placeholder="000000" required>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100 fw-bold py-2 rounded-3">OTP যাচাই করে লগইন করুন</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Mobile Password Reset -->
+            <div class="tab-pane fade" id="paneResetPass">
+              <form id="resetPasswordForm">
+                <div class="mb-3">
+                  <label class="form-label">আপনার নিবন্ধিত মোবাইল নম্বর</label>
+                  <div class="input-group">
+                    <input type="tel" id="resetPhone" class="form-control font-en" placeholder="01712345678" required>
+                    <button type="button" id="sendResetOtpBtn" class="btn btn-outline-danger fw-bold">কোড পাঠান</button>
+                  </div>
+                </div>
+                <div id="resetVerifyWrap" class="d-none">
+                  <div class="mb-3">
+                    <label class="form-label">SMS ভেরিফিকেশন কোড</label>
+                    <input type="text" id="resetOtpCode" class="form-control font-en" maxlength="6" placeholder="6-digit OTP" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">নতুন পাসওয়ার্ড</label>
+                    <input type="password" id="resetNewPass" class="form-control font-en" minlength="4" placeholder="নতুন পাসওয়ার্ড লিখুন" required>
+                  </div>
+                  <button type="submit" class="btn btn-cu-crimson w-100 py-2">পাসওয়ার্ড পরিবর্তন করুন</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: DEVELOPER API GATEWAY SETTINGS (SMS, bKash, Nagad, SSLCommerz)
+       ====================================================================== -->
+  <div class="modal fade" id="apiConfigModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-header text-white border-0" style="background:linear-gradient(135deg,#061124,#4c1d95);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-sliders me-2 text-warning"></i>API Gateway Configuration Panel</h5>
+            <small class="text-white-50">এখান থেকে অথবা <code>js/config.js</code> ফাইল থেকে সকল SMS ও Payment API পরিবর্তন করা যাবে</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="apiConfigForm">
+            <div class="form-check form-switch p-3 bg-light rounded-3 border mb-3 ps-5">
+              <input class="form-check-input" type="checkbox" role="switch" id="cfgDemoMode" checked>
+              <label class="form-check-label fw-bold" for="cfgDemoMode">
+                Demo Simulation Mode চালু রাখুন (GitHub Pages ক্লায়েন্ট ডেমোর জন্য ON রাখুন; লাইভ ব্যাকএন্ড যুক্ত করলে OFF করুন)
+              </label>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Backend REST API Base URL</label>
+                <input type="url" id="cfgApiBaseUrl" class="form-control font-en">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">SMS OTP Provider</label>
+                <select id="cfgSmsProvider" class="form-select font-en">
+                  <option value="SSL_WIRELESS">SSL Wireless</option>
+                  <option value="BULKSMSBD">BulkSMSBD</option>
+                  <option value="GREENWEB">GreenWeb BD</option>
+                  <option value="TWILIO">Twilio</option>
+                  <option value="CUSTOM">Custom REST Gateway</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">SMS Sender ID</label>
+                <input type="text" id="cfgSmsSenderId" class="form-control font-en">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">SMS Gateway Endpoint</label>
+                <input type="url" id="cfgSmsEndpoint" class="form-control font-en">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">bKash Merchant Number</label>
+                <input type="text" id="cfgBkashMerchant" class="form-control font-en">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">bKash Create Payment API URL</label>
+                <input type="url" id="cfgBkashEndpoint" class="form-control font-en">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Nagad Merchant Number</label>
+                <input type="text" id="cfgNagadMerchant" class="form-control font-en">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">SSLCommerz Store ID</label>
+                <input type="text" id="cfgSslStoreId" class="form-control font-en">
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 pt-3 border-top">
+              <button type="button" id="resetApiConfigBtn" class="btn btn-outline-secondary rounded-3">রিসেট ডিফল্ট</button>
+              <button type="submit" class="btn btn-cu-primary px-4">কনফিগারেশন সেভ করুন</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: CAMPUS GALLERY LIGHTBOX
+       ====================================================================== -->
+  <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 id="lightboxTitle" class="modal-title fw-bold">ক্যাম্পাস গ্যালারি</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0 text-center">
+          <img id="lightboxImg" src="" alt="Gallery Preview" class="img-fluid w-100" style="max-height:70vh;object-fit:contain;">
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25 justify-content-start">
+          <p id="lightboxDesc" class="mb-0 text-white-50"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCRIPTS: Bootstrap 5, AOS, QRCode, html2canvas, jsPDF, App Modules
+       ====================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-service.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

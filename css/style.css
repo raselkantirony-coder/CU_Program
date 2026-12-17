@@ -1,0 +1,835 @@
+/* ==========================================================================
+   University of Chittagong — Diamond Jubilee 2026 (CU60)
+   Premium Bootstrap 5 Theme & Motion Design System
+   Developed by Rasel Kanti Rony | https://raselkantirony-coder.github.io/my-portfolio/
+   ========================================================================== */
+
+:root {
+  --cu-navy: #0a1b36;
+  --cu-navy-deep: #061124;
+  --cu-blue: #0056a3;
+  --cu-blue-bright: #0ea5e9;
+  --cu-crimson: #e11d2e;
+  --cu-crimson-dark: #b91c1c;
+  --cu-violet: #6d28d9;
+  --cu-gold: #eab308;
+  --cu-gold-light: #fef08a;
+  --cu-gold-dark: #b45309;
+  --cu-surface: #f8fafc;
+  --cu-card-border: rgba(15, 23, 42, 0.08);
+  --bkash-pink: #e2136e;
+  --nagad-orange: #f6921e;
+  --rocket-purple: #8c3494;
+  --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-en: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-bn);
+  color: #1e293b;
+  background-color: var(--cu-surface);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, .fw-display {
+  font-family: var(--font-bn);
+  letter-spacing: -0.015em;
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
+/* ---------- Top Executive Developer & Event Bar ---------- */
+.top-dev-bar {
+  background: linear-gradient(90deg, #061124 0%, #0f2952 50%, #4c1d95 100%);
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  border-bottom: 1px solid rgba(234, 179, 8, 0.35);
+  position: relative;
+  z-index: 1040;
+}
+
+.dev-credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(225, 29, 46, 0.25));
+  border: 1px solid rgba(254, 240, 138, 0.5);
+  color: #ffffff !important;
+  padding: 0.3rem 0.9rem;
+  border-radius: 50rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 18px rgba(234, 179, 8, 0.22);
+}
+
+.dev-credit-pill:hover {
+  background: linear-gradient(135deg, #eab308, #f59e0b);
+  color: #061124 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.45);
+}
+
+.dev-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8);
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* ---------- Live Notice Ticker ---------- */
+.notice-ticker-wrap {
+  background: linear-gradient(90deg, #b91c1c, #e11d2e, #9333ea);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.notice-ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  padding: 0.48rem 0;
+  animation: tickerScroll 34s linear infinite;
+}
+
+.notice-ticker-wrap:hover .notice-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------- Sticky Glass Navbar ---------- */
+.cu-navbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  transition: all 0.3s ease;
+}
+
+.cu-navbar.scrolled {
+  box-shadow: 0 10px 30px rgba(10, 27, 54, 0.09);
+}
+
+.cu-logo-box {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 86, 163, 0.16);
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 86, 163, 0.08);
+}
+
+.cu-logo-box img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.cu-navbar .nav-link {
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #1e293b;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.cu-navbar .nav-link:hover,
+.cu-navbar .nav-link.active {
+  color: var(--cu-blue);
+  background: rgba(0, 86, 163, 0.07);
+}
+
+/* ---------- Official Banner Showcase Strip ---------- */
+.official-banner-section {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.official-banner-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  animation: bannerFloat 6s ease-in-out infinite;
+}
+
+@keyframes bannerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ---------- Animated Royal Hero Section ---------- */
+.hero-section {
+  position: relative;
+  background: radial-gradient(circle at 18% 20%, rgba(0, 86, 163, 0.55) 0%, transparent 45%),
+              radial-gradient(circle at 85% 25%, rgba(109, 40, 217, 0.45) 0%, transparent 45%),
+              radial-gradient(circle at 60% 90%, rgba(225, 29, 46, 0.35) 0%, transparent 45%),
+              linear-gradient(135deg, #061124 0%, #0b2247 52%, #17153b 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+#diamondCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 50rem;
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  color: var(--cu-gold-light);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(90deg, #fde047 0%, #f59e0b 45%, #fef08a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  color: #cbd5e1;
+  max-width: 650px;
+}
+
+/* ---------- Buttons with Shimmer & Elevation ---------- */
+.btn-cu-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #eab308 50%, #fbbf24 100%);
+  color: #061124;
+  font-weight: 700;
+  font-size: 1.06rem;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(234, 179, 8, 0.35);
+}
+
+.btn-cu-gold:hover {
+  transform: translateY(-2px);
+  color: #061124;
+  box-shadow: 0 16px 32px rgba(234, 179, 8, 0.5);
+}
+
+.btn-cu-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: skewX(-22deg);
+  animation: shimmerBtn 3.5s infinite;
+}
+
+@keyframes shimmerBtn {
+  0% { left: -100%; }
+  40%, 100% { left: 160%; }
+}
+
+.btn-cu-primary {
+  background: linear-gradient(135deg, var(--cu-blue) 0%, var(--cu-violet) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 0.78rem 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 86, 163, 0.25);
+}
+
+.btn-cu-primary:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(109, 40, 217, 0.38);
+}
+
+.btn-cu-crimson {
+  background: linear-gradient(135deg, var(--cu-crimson) 0%, #be123c 100%);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-cu-crimson:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(225, 29, 46, 0.35);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.04rem;
+  border-radius: 12px;
+  padding: 0.85rem 1.65rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Hero Countdown & Live Pass Preview Card ---------- */
+.hero-glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease;
+}
+
+.countdown-box {
+  background: rgba(6, 17, 36, 0.65);
+  border: 1px solid rgba(234, 179, 8, 0.38);
+  border-radius: 16px;
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.countdown-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--cu-gold);
+}
+
+.countdown-num {
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cu-gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-lbl {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 0.35rem;
+}
+
+/* ---------- Section Headers & Premium Cards ---------- */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cu-blue);
+  background: rgba(0, 86, 163, 0.09);
+  padding: 0.38rem 1rem;
+  border-radius: 50rem;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: var(--cu-navy);
+}
+
+.premium-card {
+  background: #ffffff;
+  border: 1px solid var(--cu-card-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(10, 27, 54, 0.11);
+  border-color: rgba(0, 86, 163, 0.22);
+}
+
+/* ---------- Stats Floating Strip ---------- */
+.stat-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 12px 28px rgba(10, 27, 54, 0.07);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-value {
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--cu-navy), var(--cu-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Fee / Plan Cards ---------- */
+.plan-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  transition: all 0.35s ease;
+}
+
+.plan-card.featured {
+  border: 2px solid var(--cu-blue);
+  box-shadow: 0 20px 44px rgba(0, 86, 163, 0.14);
+}
+
+.plan-card:hover {
+  transform: translateY(-7px);
+}
+
+.plan-price {
+  font-size: 2.45rem;
+  font-weight: 800;
+  color: var(--cu-navy);
+}
+
+/* ---------- Schedule Timeline Cards ---------- */
+.schedule-item {
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  padding: 1.35rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.schedule-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(10, 27, 54, 0.1);
+}
+
+.schedule-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ---------- Campus Photo Gallery ---------- */
+.gallery-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(10, 27, 54, 0.1);
+  aspect-ratio: 16 / 10;
+  background: var(--cu-navy);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(6, 17, 36, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem;
+  color: #ffffff;
+}
+
+/* ---------- Registration Wizard Stepper ---------- */
+.wizard-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.wizard-steps::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: #e2e8f0;
+  z-index: 0;
+}
+
+.wizard-step-item {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  flex: 1;
+}
+
+.wizard-step-circle {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 0.45rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #64748b;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s ease;
+}
+
+.wizard-step-item.active .wizard-step-circle {
+  background: linear-gradient(135deg, var(--cu-blue), var(--cu-violet));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 86, 163, 0.35);
+  transform: scale(1.08);
+}
+
+.wizard-step-item.completed .wizard-step-circle {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.wizard-step-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.wizard-step-item.active .wizard-step-label {
+  color: var(--cu-navy);
+}
+
+/* ---------- Photo Upload Zone ---------- */
+.photo-dropzone {
+  border: 2px dashed rgba(0, 86, 163, 0.35);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.photo-dropzone:hover,
+.photo-dropzone.dragover {
+  border-color: var(--cu-blue);
+  background: #e0f2fe;
+}
+
+.passport-preview-box {
+  width: 132px;
+  height: 165px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 25px rgba(10, 27, 54, 0.16);
+  background: #e2e8f0;
+  margin: 0 auto;
+}
+
+.passport-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-avatar-btn {
+  width: 52px;
+  height: 64px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.demo-avatar-btn:hover,
+.demo-avatar-btn.selected {
+  border-color: var(--cu-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 86, 163, 0.25);
+}
+
+.demo-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+/* ---------- OTP Inputs & Floating SMS Notification ---------- */
+.otp-input-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.otp-digit {
+  width: 50px;
+  height: 58px;
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 800;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  color: var(--cu-navy);
+  transition: all 0.2s ease;
+}
+
+.otp-digit:focus {
+  border-color: var(--cu-blue);
+  box-shadow: 0 0 0 4px rgba(0, 86, 163, 0.16);
+  outline: none;
+}
+
+.sms-toast-sim {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: min(370px, calc(100vw - 32px));
+  background: rgba(15, 23, 42, 0.96);
+  color: #ffffff;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  z-index: 2000;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  animation: slideInSms 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInSms {
+  from { opacity: 0; transform: translateY(-25px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Payment Gateway Selector & bKash Styled Box ---------- */
+.gw-option {
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.gw-option:hover {
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+}
+
+.gw-option.active[data-gw="bkash"] {
+  border-color: var(--bkash-pink);
+  background: rgba(226, 19, 110, 0.05);
+  box-shadow: 0 10px 24px rgba(226, 19, 110, 0.15);
+}
+
+.gw-option.active[data-gw="nagad"] {
+  border-color: var(--nagad-orange);
+  background: rgba(246, 146, 30, 0.06);
+}
+
+.gw-option.active[data-gw="rocket"] {
+  border-color: var(--rocket-purple);
+  background: rgba(140, 52, 148, 0.06);
+}
+
+.gw-option.active[data-gw="sslcommerz"] {
+  border-color: var(--cu-blue);
+  background: rgba(0, 86, 163, 0.06);
+}
+
+.bkash-checkout-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 19, 110, 0.25);
+  box-shadow: 0 16px 36px rgba(226, 19, 110, 0.16);
+}
+
+.bkash-header {
+  background: linear-gradient(135deg, #e2136e 0%, #c10d5d 100%);
+  color: #ffffff;
+  padding: 1.15rem 1.35rem;
+}
+
+.nagad-header {
+  background: linear-gradient(135deg, #f6921e 0%, #ea580c 100%);
+  color: #ffffff;
+  padding: 1.15rem 1.35rem;
+}
+
+.rocket-header {
+  background: linear-gradient(135deg, #8c3494 0%, #6b21a8 100%);
+  color: #ffffff;
+  padding: 1.15rem 1.35rem;
+}
+
+.ssl-header {
+  background: linear-gradient(135deg, #0056a3 0%, #0a1b36 100%);
+  color: #ffffff;
+  padding: 1.15rem 1.35rem;
+}
+
+/* ---------- Dashboard & Responsive A4 Viewport Wrapper ---------- */
+.dashboard-hero {
+  background: linear-gradient(135deg, #0a1b36 0%, #004b8d 60%, #4c1d95 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 1.75rem;
+}
+
+.a4-viewport-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem 0.5rem;
+  background: #e2e8f0;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Footer & Developer Showcase ---------- */
+.cu-footer {
+  background: linear-gradient(180deg, #08152b 0%, #040b18 100%);
+  color: #cbd5e1;
+}
+
+.dev-footer-card {
+  background: linear-gradient(135deg, rgba(0, 86, 163, 0.22), rgba(109, 40, 217, 0.22));
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+}
+
+/* ---------- Form Styling ---------- */
+.form-control, .form-select {
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--cu-blue);
+  box-shadow: 0 0 0 4px rgba(0, 86, 163, 0.14);
+}
+
+.form-label {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.98rem;
+}
+
+/* ---------- Confetti Canvas ---------- */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 3000;
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media (max-width: 767.98px) {
+  .otp-digit {
+    width: 42px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+  .wizard-step-label {
+    font-size: 0.78rem;
+  }
+  .a4-viewport-scroll {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1d3d"/>
+      <stop offset="55%" stop-color="#004b8d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky1)"/>
+  <circle cx="630" cy="130" r="55" fill="#fde68a" opacity="0.85"/>
+  <circle cx="630" cy="130" r="85" fill="#fbbf24" opacity="0.22"/>
+  <!-- Chittagong Hills -->
+  <path d="M0 320 Q150 180 340 280 T800 240 L800 500 L0 500 Z" fill="#166534" opacity="0.7"/>
+  <path d="M0 360 Q220 250 480 330 T800 300 L800 500 L0 500 Z" fill="url(#hill1)"/>
+  <!-- Track -->
+  <rect y="405" width="800" height="12" fill="#334155"/>
+  <rect y="417" width="800" height="83" fill="#0f172a"/>
+  <!-- Iconic CU Shuttle Train -->
+  <g transform="translate(80, 295)">
+    <rect x="0" y="18" width="210" height="88" rx="14" fill="#dc1e28"/>
+    <rect x="0" y="54" width="210" height="16" fill="#f5c451"/>
+    <rect x="18" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="68" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="118" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="168" y="30" width="28" height="22" rx="4" fill="#bae6fd"/>
+    <circle cx="42" cy="108" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="168" cy="108" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+
+    <rect x="224" y="18" width="210" height="88" rx="14" fill="#dc1e28"/>
+    <rect x="224" y="54" width="210" height="16" fill="#f5c451"/>
+    <rect x="242" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="292" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="342" y="30" width="38" height="22" rx="4" fill="#bae6fd"/>
+    <rect x="392" y="30" width="28" height="22" rx="4" fill="#bae6fd"/>
+    <circle cx="266" cy="108" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="392" cy="108" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+
+    <!-- Engine -->
+    <path d="M448 18 H615 Q645 18 655 58 L662 106 H448 Z" fill="#004b8d"/>
+    <rect x="448" y="54" width="206" height="16" fill="#f5c451"/>
+    <polygon points="565,28 625,28 638,52 565,52" fill="#e0f2fe"/>
+    <circle cx="650" cy="86" r="8" fill="#fef08a"/>
+    <circle cx="490" cy="108" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="610" cy="108" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+  </g>
+  
+  
+</svg>
