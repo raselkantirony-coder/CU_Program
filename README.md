@@ -1,4 +1,4 @@
-# University of Chittagong — Diamond Jubilee 2026 Portal (CU60)
+# University of Chittagong
 
 **Developed by [Rasel Kanti Rony](https://raselkantirony-coder.github.io/my-portfolio/)**
 
