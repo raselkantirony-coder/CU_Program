@@ -868,3 +868,96 @@ body.cms-edit-active [data-cms-key]:focus {
   .a4-viewport-scroll { justify-content: flex-start; }
   .cms-floating-toolbar { bottom: 8px; padding: 0.75rem; }
 }
+
+/* ---------- Live Animated Registration Counter & Manual Payment Enhancements ---------- */
+.live-counter-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(0, 16, 51, 0.72);
+  border: 1.5px solid rgba(242, 210, 114, 0.55);
+  border-radius: 16px;
+  padding: 0.75rem 1.25rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.live-counter-num {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--his-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-box.tick-pop .countdown-num {
+  animation: tickPop 0.32s ease;
+}
+
+@keyframes tickPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); color: #ffffff; }
+  100% { transform: scale(1); }
+}
+
+.manual-pay-card {
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 0.95rem;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+
+.manual-pay-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--his-azure);
+}
+
+.manual-pay-card.active[data-method="bKash"] {
+  border-color: var(--bkash-pink);
+  background: rgba(226, 19, 110, 0.06);
+  box-shadow: 0 8px 20px rgba(226, 19, 110, 0.14);
+}
+
+.manual-pay-card.active[data-method="Nagad"] {
+  border-color: var(--nagad-orange);
+  background: rgba(246, 146, 30, 0.08);
+  box-shadow: 0 8px 20px rgba(246, 146, 30, 0.15);
+}
+
+.manual-pay-card.active[data-method="Bank"] {
+  border-color: var(--his-royal);
+  background: rgba(0, 57, 116, 0.07);
+  box-shadow: 0 8px 20px rgba(0, 57, 116, 0.14);
+}
+
+.manual-account-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+  border: 1.5px solid rgba(200, 150, 46, 0.55);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.receipt-dropzone {
+  border: 2px dashed rgba(0, 57, 116, 0.42);
+  border-radius: 16px;
+  background: #f8fafc;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.receipt-dropzone:hover {
+  border-color: var(--his-gold);
+  background: #fffbeb;
+}
+
+.reg-closed-box {
+  background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+  border: 2px solid #dc2626;
+  border-radius: 22px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
