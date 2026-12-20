@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting — CU History 60 Admin</title>
+  <script src="../js/demo-store.js"></script>
+  <script>
+    if (window.CUHistoryDemo && window.CUHistoryDemo.getAdminSession()) {
+      window.location.replace("dashboard.html");
+    } else {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body></body>
+</html>

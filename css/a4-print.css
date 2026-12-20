@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Exact A4 Portrait Sheet (210mm x 297mm) — History Dept. Diamond Jubilee
+   ========================================================================== */
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #0f172a;
+  position: relative;
+  box-sizing: border-box;
+  padding: 10.5mm 11.5mm;
+  box-shadow: 0 20px 55px rgba(0, 16, 51, 0.28);
+  overflow: hidden;
+  flex-shrink: 0;
+  font-family: 'Anek Bangla', 'Noto Serif Bengali', sans-serif;
+}
+
+.a4-outer-frame {
+  border: 3px solid #001848;
+  padding: 3.5px;
+  min-height: calc(297mm - 21mm);
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.a4-inner-frame {
+  border: 1.5px solid #c8962e;
+  padding: 6.5mm 7.5mm;
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(250, 248, 243, 0.55) 0%, #ffffff 28%, #ffffff 100%);
+}
+
+.a4-watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96mm;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.a4-layer {
+  position: relative;
+  z-index: 2;
+}
+
+.a4-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2.5px solid #001848;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.a4-header-logo {
+  width: 66px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.a4-header-center {
+  text-align: center;
+  flex: 1;
+}
+
+.a4-dept-bn {
+  font-size: 21px;
+  font-weight: 800;
+  color: #001848;
+  line-height: 1.15;
+}
+
+.a4-univ-bn {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #8b1822;
+}
+
+.a4-univ-en {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #004890;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.a4-event-ribbon {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 16px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #001848, #004890, #8b1822);
+  color: #f8e296;
+  font-size: 12.8px;
+  font-weight: 700;
+}
+
+.a4-doc-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #fffbeb 100%);
+  border: 1.2px solid #c8962e;
+  border-radius: 8px;
+  padding: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.a4-doc-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #001848;
+}
+
+.a4-status-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.a4-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 37mm;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.a4-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.a4-info-table td {
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+.a4-info-table td.lbl {
+  width: 35%;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #001848;
+}
+
+.a4-info-table td.val {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.a4-media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.a4-photo-frame {
+  width: 35mm;
+  height: 44mm;
+  border: 2px solid #001848;
+  padding: 2px;
+  background: #ffffff;
+  position: relative;
+}
+
+.a4-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.a4-verified-seal {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  background: #8b1822;
+  color: #f8e296;
+  font-size: 8.8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+}
+
+.a4-qr-box {
+  border: 1px solid #cbd5e1;
+  padding: 5px;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.a4-box-section {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  background: #faf8f3;
+}
+
+.a4-box-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #003974;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 3px;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.a4-schedule-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 10.8px;
+}
+
+.a4-sch-cell {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 4px 6px;
+}
+
+.a4-instructions {
+  font-size: 10.8px;
+  line-height: 1.46;
+  color: #334155;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.a4-signatures {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.a4-sig-block {
+  text-align: center;
+  width: 44%;
+}
+
+.a4-sig-script {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #003974;
+  margin-bottom: 2px;
+}
+
+.a4-sig-line {
+  border-top: 1px solid #001848;
+  padding-top: 3px;
+  font-size: 10.8px;
+  font-weight: 700;
+}
+
+.a4-tear-divider {
+  border-top: 1.5px dashed #64748b;
+  margin: 7px 0 5px;
+  position: relative;
+  text-align: center;
+}
+
+.a4-tear-divider span {
+  position: relative;
+  top: -9px;
+  background: #ffffff;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.a4-coupons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.a4-coupon {
+  border: 1.5px dashed #003974;
+  border-radius: 7px;
+  padding: 5px 7px;
+  background: #f0f9ff;
+  text-align: center;
+}
+
+.a4-coupon-head {
+  font-size: 10.8px;
+  font-weight: 800;
+  color: #001848;
+}
+
+.a4-coupon-meta {
+  font-size: 9.8px;
+  color: #334155;
+}
+
+.a4-footer-credit {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #64748b;
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-admit-mode > *:not(#printPortalMount) { display: none !important; }
+  #printPortalMount { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; }
+  #printPortalMount .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    page-break-after: avoid;
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন লগইন — ইতিহাস বিভাগ, চট্টগ্রাম বিশ্ববিদ্যালয়</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body.admin-login-body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f1f4f8;
+      padding: 1.5rem;
+    }
+    .admin-login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #d7dfe8;
+      border-top: 4px solid #0f2544;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 37, 68, 0.1);
+    }
+  </style>
+</head>
+<body class="admin-login-body">
+  <div class="admin-login-card">
+    <div class="p-4 border-bottom text-center bg-white">
+      <img src="../assets/images/history-jubilee-logo.png" alt="Logo" style="height:68px;width:auto;" class="mb-2">
+      <h5 class="fw-bold mb-1" style="color:#0f2544;">অ্যাডমিন প্যানেল লগইন</h5>
+      <div class="small text-muted">ইতিহাস বিভাগ, চট্টগ্রাম বিশ্ববিদ্যালয় — ৬০তম হীরক জয়ন্তী</div>
+      <span class="badge bg-info text-dark mt-2">GitHub Pages Live Preview</span>
+    </div>
+
+    <div class="p-4">
+      <div id="loginAlert" class="alert alert-danger py-2 small mb-3 d-none"></div>
+
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="mb-3">
+          <label for="identifier" class="form-label">মোবাইল নাম্বার অথবা ইমেইল</label>
+          <input type="text" id="identifier" class="form-control font-en" value="01755625685" placeholder="01755625685" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">পাসওয়ার্ড</label>
+          <div class="input-group">
+            <input type="password" id="password" class="form-control font-en" value="01755625685" placeholder="পাসওয়ার্ড লিখুন" required>
+            <button class="btn btn-outline-secondary" type="button" id="togglePassBtn" aria-label="Show password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-his-royal w-100 py-2">লগইন করুন</button>
+      </form>
+
+      <div class="mt-3 p-2 rounded bg-light border small text-secondary text-center">
+        ডিফল্ট লগইন: <strong class="font-en text-dark">01755625685</strong> / <strong class="font-en text-dark">01755625685</strong>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top small">
+        <a href="../index.html" class="text-decoration-none text-secondary"><i class="bi bi-arrow-left me-1"></i>মূল ওয়েবসাইট</a>
+        <span class="text-muted">শুধুমাত্র অ্যাডমিনদের জন্য</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/demo-store.js"></script>
+  <script>
+    (function () {
+      const Demo = window.CUHistoryDemo;
+      if (Demo && Demo.getAdminSession()) {
+        window.location.replace("dashboard.html");
+        return;
+      }
+
+      const alertBox = document.getElementById("loginAlert");
+      if (new URLSearchParams(window.location.search).get("logged_out") === "1") {
+        alertBox.className = "alert alert-info py-2 small mb-3";
+        alertBox.textContent = "আপনি সফলভাবে লগআউট করেছেন।";
+      }
+
+      document.getElementById("togglePassBtn").addEventListener("click", function () {
+        const inp = document.getElementById("password");
+        inp.type = inp.type === "password" ? "text" : "password";
+        this.innerHTML = inp.type === "password" ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+      });
+
+      document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const idRaw = document.getElementById("identifier").value.trim();
+        const pass = document.getElementById("password").value;
+        const db = Demo.loadDB();
+        const normPhone = Demo.normalizePhone(idRaw);
+
+        const matchId = idRaw.toLowerCase() === db.admin.email.toLowerCase() || normPhone === db.admin.phone || idRaw === db.admin.phone;
+        if (matchId && pass === db.admin.password) {
+          Demo.setAdminSession({ name: db.admin.name, phone: db.admin.phone, loggedInAt: Date.now() });
+          window.location.href = "dashboard.html";
+        } else {
+          alertBox.className = "alert alert-danger py-2 small mb-3";
+          alertBox.textContent = "মোবাইল নাম্বার/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন প্যানেল — ইতিহাস বিভাগ, চট্টগ্রাম বিশ্ববিদ্যালয়</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { background-color: #f2f5f9; }
+    .admin-topbar { background: #0f2544; color: #fff; border-bottom: 3px solid #b48a34; }
+    .stat-box { background: #fff; border: 1px solid #d9e2ec; border-radius: 10px; padding: 1rem 1.15rem; height: 100%; transition: transform .22s ease, box-shadow .22s ease; }
+    .stat-box:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,37,68,.08); }
+    .stat-val { font-size: 1.65rem; font-weight: 700; color: #0f2544; line-height: 1.15; }
+    .admin-panel { background: #fff; border: 1px solid #d9e2ec; border-radius: 10px; }
+    .thumb-avatar { width: 42px; height: 50px; border-radius: 4px; object-fit: cover; border: 1px solid #cbd5e1; }
+    .nav-tabs .nav-link { color: #334e68; font-weight: 600; border-radius: 6px 6px 0 0; cursor: pointer; }
+    .nav-tabs .nav-link.active { color: #0f2544; border-top: 3px solid #0f2544; background: #fff; }
+    .table > :not(caption) > * > * { vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar py-2 sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <img src="../assets/images/history-jubilee-logo.png" alt="Logo" style="height:44px;width:auto;">
+          <div>
+            <div class="fw-bold" style="font-size:1.05rem;">অ্যাডমিন প্যানেল — ইতিহাস বিভাগ হীরক জয়ন্তী ৬০</div>
+            <div class="small text-white-50">
+              <span class="badge bg-info text-dark me-1">GitHub Demo Mode</span>
+              <span id="topPortalBadge" class="badge bg-success">নিবন্ধন চালু</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span id="adminNameBadge" class="small text-light d-none d-md-inline"><i class="bi bi-person-circle me-1"></i>Chief Admin</span>
+          <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">মূল সাইট</a>
+          <button type="button" id="btnAdminLogout" class="btn btn-sm btn-danger">লগআউট</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div id="flashWrap"></div>
+
+    <!-- KPI Row -->
+    <div class="row g-3 mb-4" id="kpiRow"></div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3" id="adminTabs">
+      <li class="nav-item"><button class="nav-link active" data-tab="pending"><i class="bi bi-hourglass-split me-1"></i>পেন্ডিং যাচাই <span id="tabPendingBadge" class="badge bg-warning text-dark ms-1">0</span></button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="registrations"><i class="bi bi-table me-1"></i>সকল নিবন্ধন (<span id="tabTotalSpan">0</span>)</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="reconcile"><i class="bi bi-check2-all me-1"></i>বাল্ক পেমেন্ট ম্যাচ (CSV / TrxID)</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="archive"><i class="bi bi-images me-1"></i>আর্কাইভ ছবি (<span id="tabArcSpan">0</span>/10)</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="audit"><i class="bi bi-journal-check me-1"></i>পেমেন্ট অডিট লগ</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="security"><i class="bi bi-shield-lock me-1"></i>পোর্টাল ও পাসওয়ার্ড</button></li>
+    </ul>
+
+    <div id="tabContentMount"></div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white" style="background:#0f2544;">
+          <h6 class="modal-title fw-bold">পেমেন্ট রিসিট, TrxID যাচাই ও নিবন্ধন বিবরণ</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="detailModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/demo-store.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const Demo = window.CUHistoryDemo;
+      const session = Demo.getAdminSession();
+      if (!session) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      document.getElementById("adminNameBadge").innerHTML = `<i class="bi bi-person-circle me-1"></i>${esc(session.name)}`;
+
+      let activeTab = "pending";
+      let filterQ = "";
+      let filterMethod = "";
+      let filterStatus = "";
+
+      function esc(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function resolveAsset(p) {
+        if (!p) return "../assets/images/history-jubilee-logo.png";
+        if (p.startsWith("data:") || p.startsWith("http")) return p;
+        return "../" + p.replace(/^\/+/, "");
+      }
+
+      function showFlash(msg, type = "success") {
+        document.getElementById("flashWrap").innerHTML = `
+          <div class="alert alert-${type} alert-dismissible fade show py-2 px-3 small mb-3">
+            <strong>${esc(msg)}</strong>
+            <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button>
+          </div>`;
+      }
+
+      function renderKPIs(db) {
+        const st = Demo.getStats(db);
+        const closed = Boolean(db.portal && db.portal.manual_closed);
+        const topBadge = document.getElementById("topPortalBadge");
+        topBadge.className = closed ? "badge bg-danger" : "badge bg-success";
+        topBadge.textContent = closed ? "নিবন্ধন বন্ধ" : "নিবন্ধন চালু";
+
+        document.getElementById("tabPendingBadge").textContent = st.pending;
+        document.getElementById("tabTotalSpan").textContent = db.registrations.length;
+        document.getElementById("tabArcSpan").textContent = (db.memories || []).filter(m => m.status === "approved").length;
+
+        document.getElementById("kpiRow").innerHTML = `
+          <div class="col-6 col-md-4 col-xl"><div class="stat-box"><div class="small text-muted mb-1">মোট নিবন্ধন</div><div class="stat-val font-en">${st.total.toLocaleString()}</div><div class="text-muted mt-1" style="font-size:0.78rem;">প্রাক্তন: <strong>${st.alumni_count}</strong> • বর্তমান: <strong>${st.student_count}</strong> • শিক্ষক: <strong>${st.faculty_count}</strong></div></div></div>
+          <div class="col-6 col-md-4 col-xl"><div class="stat-box" style="border-left:4px solid #d97706;"><div class="small text-muted mb-1">পেন্ডিং পেমেন্ট যাচাই</div><div class="stat-val font-en text-warning">${st.pending.toLocaleString()} <span class="fs-6 text-muted fw-normal">(৳${st.pending_amount.toLocaleString()})</span></div></div></div>
+          <div class="col-6 col-md-4 col-xl"><div class="stat-box" style="border-left:4px solid #15803d;"><div class="small text-muted mb-1">অনুমোদিত (Approved)</div><div class="stat-val font-en text-success">${st.approved.toLocaleString()}</div></div></div>
+          <div class="col-6 col-md-6 col-xl"><div class="stat-box"><div class="small text-muted mb-1">বাতিল (Rejected)</div><div class="stat-val font-en text-danger">${st.rejected.toLocaleString()}</div></div></div>
+          <div class="col-12 col-md-6 col-xl"><div class="stat-box" style="background:#0f2544;color:#fff;border-color:#0f2544;"><div class="small text-warning mb-1">মোট ভেরিফায়েড সংগ্রহ</div><div class="stat-val font-en text-white">৳ ${st.verified_amount.toLocaleString()}</div></div></div>
+        `;
+      }
+
+      function renderRegistrationsTab(db) {
+        const isPendingTab = activeTab === "pending";
+        const effStatus = isPendingTab ? "pending" : filterStatus;
+        const rows = db.registrations.filter((r) => {
+          if (effStatus && r.status !== effStatus) return false;
+          if (filterMethod && r.payment_method !== filterMethod) return false;
+          if (filterQ) {
+            const q = filterQ.toLowerCase();
+            const hay = `${r.full_name} ${r.phone} ${r.reg_id} ${r.trx_id} ${r.sender_number} ${r.roll_number}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const baseUrl = window.location.origin + window.location.pathname.replace(/\/admin\/[^/]*$/, "/index.html");
+
+        const tbody = rows.length ? rows.map((r) => {
+          const badgeCls = r.status === "approved" ? "bg-success" : (r.status === "rejected" ? "bg-danger" : "bg-warning text-dark");
+          const methodStyle = r.payment_method === "bKash" ? "background:#e2136e;color:#fff;" : "background:#0f2544;color:#fff;";
+          const last9 = Demo.digitsOnly(r.phone).slice(-9);
+          const admitLink = `${baseUrl}?reg=${encodeURIComponent(r.reg_id)}`;
+          const waMsg = encodeURIComponent(`অভিনন্দন ${r.full_name}! ইতিহাস বিভাগ (চবি) ৬০তম হীরক জয়ন্তী ও পুনর্মিলনীতে আপনার নিবন্ধন (${r.reg_id}, ৳${r.total_amount}) অনুমোদিত (APPROVED) হয়েছে। অ্যাডমিট কার্ড লিংক: ${admitLink}`);
+          const waUrl = `https://wa.me/88${encodeURIComponent(r.phone)}?text=${waMsg}`;
+          const subLine = r.designation ? esc(r.designation) : `${r.session_year ? esc(r.session_year) + " • " : ""}${esc(r.batch || r.category)}`;
+
+          return `
+            <tr>
+              ${isPendingTab ? `<td class="text-center"><input type="checkbox" class="form-check-input pending-chk" value="${r.id}"></td>` : ""}
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="${esc(resolveAsset(r.photo_path))}" alt="Photo" class="thumb-avatar">
+                  <div>
+                    <div class="fw-bold font-en text-danger">${esc(r.reg_id)}</div>
+                    <div class="text-muted font-en" style="font-size:0.75rem;">${esc(r.created_at)}</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="fw-bold">${esc(r.full_name)}</div><div class="text-muted">${subLine}</div></td>
+              <td class="font-en"><div class="fw-bold">+88${esc(r.phone)}</div><span class="badge bg-light text-dark border">Ref: ...${esc(last9)}</span></td>
+              <td class="font-en fw-bold text-primary">৳${Number(r.total_amount).toLocaleString()}</td>
+              <td>
+                <span class="badge px-2 py-1" style="${methodStyle}">${esc(r.payment_method)}</span>
+                <div class="font-en">Sender: <strong>${esc(r.sender_number)}</strong></div>
+                <div class="font-en ${r.trx_id || r.verified_csv_trx_id ? "text-danger" : "text-muted"}">TrxID: <strong>${esc(r.verified_csv_trx_id || r.trx_id || "দেওয়া হয়নি (ঐচ্ছিক)")}</strong></div>
+              </td>
+              <td><button type="button" class="btn btn-sm btn-outline-primary" data-detail-id="${r.id}"><i class="bi bi-eye me-1"></i>বিস্তারিত</button></td>
+              <td><span class="badge ${badgeCls} text-uppercase">${esc(r.status)}</span></td>
+              <td class="text-end text-nowrap">
+                ${r.status !== "approved"
+                  ? `<button type="button" class="btn btn-sm btn-success fw-bold" data-status-id="${r.id}" data-status-val="approved">Approve</button>`
+                  : `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>`}
+                ${r.status !== "rejected" ? `<button type="button" class="btn btn-sm btn-outline-danger ms-1" data-status-id="${r.id}" data-status-val="rejected" title="Reject"><i class="bi bi-x-lg"></i></button>` : ""}
+                ${r.status !== "approved" ? `<button type="button" class="btn btn-sm btn-outline-secondary ms-1" data-delete-id="${r.id}" title="Delete"><i class="bi bi-trash"></i></button>` : ""}
+              </td>
+            </tr>`;
+        }).join("") : `<tr><td colspan="${isPendingTab ? 9 : 8}" class="text-center py-5 text-muted">কোনো রেকর্ড পাওয়া যায়নি।</td></tr>`;
+
+        return `
+          <div class="admin-panel p-3 mb-3">
+            <div class="row g-2 align-items-end">
+              <div class="col-md-4"><label class="form-label small mb-1">সার্চ (নাম, ফোন, TrxID, Reg ID)</label><input type="text" id="inpFilterQ" value="${esc(filterQ)}" class="form-control form-control-sm" placeholder="নাম, ফোন বা TrxID"></div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small mb-1">মেথড</label>
+                <select id="selFilterMethod" class="form-select form-select-sm">
+                  <option value="">সকল</option>
+                  <option value="bKash" ${filterMethod === "bKash" ? "selected" : ""}>bKash</option>
+                  <option value="Bank" ${filterMethod === "Bank" ? "selected" : ""}>Bank</option>
+                </select>
+              </div>
+              ${!isPendingTab ? `
+              <div class="col-6 col-md-2">
+                <label class="form-label small mb-1">স্ট্যাটাস</label>
+                <select id="selFilterStatus" class="form-select form-select-sm">
+                  <option value="">সকল</option>
+                  <option value="pending" ${filterStatus === "pending" ? "selected" : ""}>Pending</option>
+                  <option value="approved" ${filterStatus === "approved" ? "selected" : ""}>Approved</option>
+                  <option value="rejected" ${filterStatus === "rejected" ? "selected" : ""}>Rejected</option>
+                </select>
+              </div>` : ""}
+              <div class="col-md-4 d-flex gap-2">
+                <button type="button" id="btnApplyFilter" class="btn btn-his-royal btn-sm px-3">ফিল্টার</button>
+                <button type="button" id="btnResetFilter" class="btn btn-outline-secondary btn-sm px-3">রিসেট</button>
+                <button type="button" id="btnExportCsv" class="btn btn-success btn-sm px-3 ms-auto"><i class="bi bi-download me-1"></i>Excel / CSV</button>
+              </div>
+            </div>
+          </div>
+
+          ${isPendingTab && rows.length ? `
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-1">
+            <div class="small text-secondary">পেন্ডিং রেকর্ডগুলো টিক দিয়ে একসাথে বাল্ক অ্যাপ্রুভ করুন অথবা পাশে Approve ক্লিক করুন।</div>
+            <button type="button" id="btnBulkApprove" class="btn btn-success btn-sm fw-bold px-3" disabled><i class="bi bi-check2-all me-1"></i>নির্বাচিতগুলো বাল্ক অ্যাপ্রুভ (<span id="selCnt">0</span>)</button>
+          </div>` : ""}
+
+          <div class="admin-panel overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover table-sm align-middle mb-0 small">
+                <thead style="background:#0f2544;color:#fff;">
+                  <tr>
+                    ${isPendingTab ? `<th style="width:36px;" class="text-center"><input type="checkbox" id="chkAllPending" class="form-check-input"></th>` : ""}
+                    <th>আইডি ও সময়</th><th>অংশগ্রহণকারী ও ব্যাচ</th><th>রেজিস্ট্রেশন ফোন</th><th>মোট ফি</th><th>পেমেন্ট ও TrxID</th><th>রিসিট</th><th>স্ট্যাটাস</th><th class="text-end">অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody>${tbody}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      function renderReconcileTab() {
+        return `
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="admin-panel p-4">
+                <h5 class="fw-bold mb-1" style="color:#0f2544;">১. TrxID বাল্ক পেস্ট অ্যাপ্রুভ</h5>
+                <p class="small text-secondary mb-3">প্রতি লাইনে <code>TrxID</code> (যেমন: <code>BKH7P2L9W1</code>) পেস্ট করে পেন্ডিং নিবন্ধনগুলো একসাথে Approve করুন।</p>
+                <textarea id="bulkTrxTextarea" rows="5" class="form-control font-en small mb-3" placeholder="BKH7P2L9W1, 1000"></textarea>
+                <button type="button" id="btnBulkTrxMatch" class="btn btn-his-royal btn-sm w-100 py-2"><i class="bi bi-check2-square me-1"></i>তালিকা মিলিয়ে বাল্ক অ্যাপ্রুভ করুন</button>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="admin-panel p-4">
+                <h5 class="fw-bold mb-1" style="color:#0f2544;">২. bKash Statement CSV ফাইল ম্যাচ (ডেমো)</h5>
+                <p class="small text-secondary mb-3">যেকোনো CSV ফাইল আপলোড করলে পেন্ডিং রেকর্ডগুলোর TrxID বা Reference শেষ ৯ ডিজিট মিলিয়ে সরাসরি Approve করবে।</p>
+                <input type="file" id="csvDemoFile" accept=".csv,.txt" class="form-control form-control-sm mb-3">
+                <button type="button" id="btnCsvDemoMatch" class="btn btn-success btn-sm w-100 py-2"><i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV মিলিয়ে বাল্ক অ্যাপ্রুভ করুন</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderArchiveTab(db) {
+        const mems = db.memories || [];
+        const approvedCount = mems.filter(m => m.status === "approved").length;
+        const cards = mems.length ? mems.map((m) => {
+          const stCls = m.status === "approved" ? "bg-success" : (m.status === "rejected" ? "bg-danger" : "bg-warning text-dark");
+          return `
+            <div class="col-sm-6 col-md-4">
+              <div class="admin-panel overflow-hidden h-100 d-flex flex-column">
+                <div class="position-relative">
+                  <img src="${esc(resolveAsset(m.image_path))}" alt="Archive" style="height:160px;width:100%;object-fit:cover;">
+                  <span class="badge ${stCls} position-absolute top-0 end-0 m-2 text-uppercase">${esc(m.status)}</span>
+                </div>
+                <div class="p-2 flex-grow-1 small">
+                  <div class="badge bg-light text-dark border mb-1">${esc(m.batch)}</div>
+                  <div class="fw-bold">${esc(m.caption)}</div>
+                  <div class="text-muted">${esc(m.author_name)}</div>
+                </div>
+                <div class="p-2 border-top d-flex gap-1 justify-content-end">
+                  ${m.status !== "approved" ? `<button type="button" class="btn btn-sm btn-success" data-mem-act="approved" data-mem-id="${m.id}">Approve</button>` : ""}
+                  ${m.status !== "rejected" ? `<button type="button" class="btn btn-sm btn-outline-warning" data-mem-act="rejected" data-mem-id="${m.id}">Reject</button>` : ""}
+                  <button type="button" class="btn btn-sm btn-outline-danger" data-mem-act="delete" data-mem-id="${m.id}"><i class="bi bi-trash"></i></button>
+                </div>
+              </div>
+            </div>`;
+        }).join("") : `<div class="col-12"><div class="admin-panel p-5 text-center text-muted">কোনো ছবি নেই।</div></div>`;
+
+        return `
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="admin-panel p-4">
+                <h6 class="fw-bold mb-2">নতুন আর্কাইভ ছবি যুক্ত করুন (${approvedCount}/10)</h6>
+                <div class="mb-2"><label class="form-label small">ব্যাচ / সাল</label><input type="text" id="arcBatch" class="form-control form-control-sm" placeholder="যেমন: ১ম ব্যাচ (১৯৬৬)"></div>
+                <div class="mb-2"><label class="form-label small">ক্যাপশন</label><input type="text" id="arcCap" class="form-control form-control-sm" placeholder="ছবির বিবরণ"></div>
+                <div class="mb-3"><label class="form-label small">ছবি</label><input type="file" id="arcFile" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm"></div>
+                <button type="button" id="btnAdminUploadArc" class="btn btn-his-royal btn-sm w-100 py-2" ${approvedCount >= 10 ? "disabled" : ""}>আর্কাইভে প্রকাশ করুন</button>
+              </div>
+            </div>
+            <div class="col-lg-8"><div class="row g-3">${cards}</div></div>
+          </div>`;
+      }
+
+      function renderAuditTab(db) {
+        const logs = db.auditLogs || [];
+        const trs = logs.length ? logs.map(al => `
+          <tr>
+            <td class="font-en text-nowrap">${esc(al.created_at)}</td>
+            <td class="font-en fw-bold">${esc(al.reg_id)}</td>
+            <td><span class="badge ${al.action_type.includes("APPROVE") ? "bg-success" : (al.action_type === "DELETED" || al.action_type === "REJECTED" ? "bg-danger" : "bg-secondary")}">${esc(al.action_type)}</span></td>
+            <td class="font-en">${esc(al.old_status)} → ${esc(al.new_status)}</td>
+            <td class="font-en">৳${Number(al.amount).toLocaleString()} • ${esc(al.trx_id)}</td>
+            <td>${esc(al.actor_name)}</td>
+            <td class="text-muted">${esc(al.details)}</td>
+          </tr>`).join("") : `<tr><td colspan="7" class="text-center py-4 text-muted">কোনো লগ নেই।</td></tr>`;
+        return `
+          <div class="admin-panel overflow-hidden">
+            <div class="p-3 border-bottom"><h6 class="fw-bold mb-0">পেমেন্ট ও স্ট্যাটাস অডিট লগ</h6></div>
+            <div class="table-responsive"><table class="table table-sm table-hover mb-0 small"><thead class="table-light"><tr><th>সময়</th><th>Reg ID</th><th>অ্যাকশন</th><th>স্ট্যাটাস</th><th>টাকা ও TrxID</th><th>দায়িত্বপ্রাপ্ত</th><th>বিবরণ</th></tr></thead><tbody>${trs}</tbody></table></div>
+          </div>`;
+      }
+
+      function renderSecurityTab(db) {
+        const closed = Boolean(db.portal && db.portal.manual_closed);
+        return `
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="admin-panel p-4 mb-4">
+                <h6 class="fw-bold mb-2"><i class="bi bi-power me-1"></i>পোর্টাল চালু / বন্ধ কন্ট্রোল (১-ক্লিক)</h6>
+                <p class="small text-muted mb-3">এখান থেকে নিবন্ধন ফর্ম বন্ধ করলে মূল পেজে সাথে সাথে নিবন্ধন বন্ধ দেখাবে।</p>
+                <input type="text" id="inpCloseMsg" class="form-control form-control-sm mb-3" value="${esc(db.portal?.close_message || "")}" placeholder="বন্ধ থাকা অবস্থায় নোটিশ (ঐচ্ছিক)">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="badge ${closed ? "bg-danger" : "bg-success"} px-3 py-2">${closed ? "বর্তমানে বন্ধ (CLOSED)" : "বর্তমানে চালু (OPEN)"}</span>
+                  <button type="button" id="btnTogglePortal" class="btn btn-sm ${closed ? "btn-success" : "btn-danger"}">${closed ? "ফর্ম পুনরায় চালু করুন" : "ফর্ম বন্ধ করুন"}</button>
+                </div>
+              </div>
+              <div class="admin-panel p-4">
+                <h6 class="fw-bold mb-2 text-danger"><i class="bi bi-arrow-counterclockwise me-1"></i>ডেমো ডাটা রিসেট</h6>
+                <p class="small text-muted mb-3">টেস্টিং শেষে আবার শুরুর ডেমো ডাটা ফিরিয়ে আনতে নিচের বাটনে ক্লিক করুন।</p>
+                <button type="button" id="btnResetDemoDb" class="btn btn-outline-danger btn-sm">ডেমো ডাটা রিসেট করুন</button>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="admin-panel p-4">
+                <h6 class="fw-bold mb-3">অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h6>
+                <div class="mb-2"><label class="form-label small">বর্তমান পাসওয়ার্ড</label><input type="password" id="curPass" class="form-control form-control-sm font-en"></div>
+                <div class="mb-2"><label class="form-label small">নতুন পাসওয়ার্ড (ন্যূনতম ৮ অক্ষর)</label><input type="password" id="newPass" class="form-control form-control-sm font-en"></div>
+                <div class="mb-3"><label class="form-label small">নতুন পাসওয়ার্ড নিশ্চিত করুন</label><input type="password" id="cnfPass" class="form-control form-control-sm font-en"></div>
+                <button type="button" id="btnSavePass" class="btn btn-his-royal btn-sm w-100 py-2">পাসওয়ার্ড আপডেট করুন</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function render() {
+        const db = Demo.loadDB();
+        renderKPIs(db);
+        const mount = document.getElementById("tabContentMount");
+        if (activeTab === "pending" || activeTab === "registrations") mount.innerHTML = renderRegistrationsTab(db);
+        else if (activeTab === "reconcile") mount.innerHTML = renderReconcileTab();
+        else if (activeTab === "archive") mount.innerHTML = renderArchiveTab(db);
+        else if (activeTab === "audit") mount.innerHTML = renderAuditTab(db);
+        else mount.innerHTML = renderSecurityTab(db);
+        bindTabEvents();
+      }
+
+      function updateStatus(id, nextStatus, note) {
+        const db = Demo.loadDB();
+        const r = db.registrations.find(x => x.id === id);
+        if (!r) return;
+        const oldStatus = r.status;
+        r.status = nextStatus;
+        if (typeof note === "string" && note.trim() !== "") r.admin_note = note.trim();
+        r.verification_mode = nextStatus === "approved" ? "manual_trx" : "pending";
+        Demo.addAudit(db, {
+          reg_id: r.reg_id,
+          action_type: nextStatus === "approved" ? "MANUAL_APPROVE" : (nextStatus === "rejected" ? "REJECTED" : "RESET_PENDING"),
+          old_status: oldStatus, new_status: nextStatus, amount: r.total_amount,
+          trx_id: r.trx_id || "Receipt Verified", actor_name: session.name,
+          details: r.admin_note || `Status changed ${oldStatus} -> ${nextStatus}`
+        });
+        Demo.saveDB(db);
+        showFlash(`${r.reg_id} — স্ট্যাটাস ${nextStatus.toUpperCase()} করা হয়েছে।`, "success");
+        render();
+      }
+
+      function openDetailModal(id) {
+        const db = Demo.loadDB();
+        const r = db.registrations.find(x => x.id === id);
+        if (!r) return;
+        const last9 = Demo.digitsOnly(r.phone).slice(-9);
+        const hasReceipt = Boolean(r.receipt_path);
+        const rcptHtml = !hasReceipt
+          ? `<div class="p-5 text-center bg-light rounded border text-muted"><i class="bi bi-receipt-cutoff fs-1 d-block mb-2 opacity-50"></i><div class="fw-bold text-dark">রিসিট / স্ক্রিনশট আপলোড করা হয়নি (ঐচ্ছিক)</div></div>`
+          : `<img src="${esc(resolveAsset(r.receipt_path))}" alt="Receipt" class="img-fluid rounded border w-100" style="max-height:420px;object-fit:contain;background:#f8fafc;">`;
+
+        document.getElementById("detailModalBody").innerHTML = `
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="d-flex align-items-center gap-3 mb-3 p-3 bg-light rounded border">
+                <img src="${esc(resolveAsset(r.photo_path))}" alt="Photo" style="width:70px;height:86px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;">
+                <div>
+                  <span class="badge bg-danger font-en mb-1">${esc(r.reg_id)}</span>
+                  <h6 class="fw-bold mb-0">${esc(r.full_name)}</h6>
+                  <div class="small text-secondary">${r.designation ? esc(r.designation) : `${r.session_year ? "সেশন: " + esc(r.session_year) + " • " : ""}${esc(r.batch || r.category)}${r.roll_number ? " • Roll: " + esc(r.roll_number) : ""}`}</div>
+                </div>
+              </div>
+              <table class="table table-sm table-bordered small mb-3">
+                <tr><th class="bg-light" style="width:36%">ফোন</th><td class="font-en fw-bold">+88${esc(r.phone)} (Ref: ...${esc(last9)})</td></tr>
+                <tr><th class="bg-light">হল, রক্ত ও টি-শার্ট</th><td>${esc(r.hall || "-")} | ${esc(r.blood_group)} | ${esc(r.tshirt_size)}</td></tr>
+                <tr><th class="bg-light">মোট ফি</th><td class="font-en fw-bold text-success">৳ ${Number(r.total_amount).toLocaleString()}</td></tr>
+                <tr><th class="bg-light">পেমেন্ট বিবরণ</th><td><strong>${esc(r.payment_method)}</strong> | Sender: <strong class="font-en">${esc(r.sender_number)}</strong> | TrxID: <strong class="font-en text-danger">${esc(r.verified_csv_trx_id || r.trx_id || "দেওয়া হয়নি (ঐচ্ছিক)")}</strong></td></tr>
+              </table>
+              <div class="p-3 rounded border bg-light">
+                <label class="form-label small mb-1">অ্যাডমিন নোট</label>
+                <input type="text" id="modalAdminNote" value="${esc(r.admin_note)}" class="form-control form-control-sm mb-2" placeholder="যেমন: পেমেন্ট যাচাইকৃত">
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-success btn-sm fw-bold" id="mBtnApprove">Approve</button>
+                  <button type="button" class="btn btn-danger btn-sm fw-bold" id="mBtnReject">Reject</button>
+                  <button type="button" class="btn btn-warning btn-sm fw-bold" id="mBtnPending">Pending</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="fw-bold small mb-2">আপলোডকৃত পেমেন্ট রিসিট</div>
+              ${rcptHtml}
+            </div>
+          </div>`;
+
+        const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("detailModal"));
+        modal.show();
+        const getNote = () => document.getElementById("modalAdminNote")?.value || "";
+        document.getElementById("mBtnApprove").onclick = () => { modal.hide(); updateStatus(r.id, "approved", getNote()); };
+        document.getElementById("mBtnReject").onclick  = () => { modal.hide(); updateStatus(r.id, "rejected", getNote()); };
+        document.getElementById("mBtnPending").onclick = () => { modal.hide(); updateStatus(r.id, "pending", getNote()); };
+      }
+
+      function exportCsv(db) {
+        const cols = ["Reg ID", "Full Name", "Phone", "Category", "Designation", "Session", "Batch", "Roll", "Hall", "Total BDT", "Method", "Sender", "TrxID", "Status"];
+        const lines = [cols.join(",")];
+        db.registrations.forEach((r) => {
+          const vals = [r.reg_id, r.full_name, r.phone, r.category, r.designation || "", r.session_year || "", r.batch || "", r.roll_number || "", r.hall || "", r.total_amount, r.payment_method, r.sender_number, r.trx_id || "", r.status];
+          lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "CU_History60_Demo_Export.csv";
+        a.click();
+      }
+
+      function bindTabEvents() {
+        document.getElementById("btnApplyFilter")?.addEventListener("click", () => {
+          filterQ = document.getElementById("inpFilterQ")?.value.trim() || "";
+          filterMethod = document.getElementById("selFilterMethod")?.value || "";
+          filterStatus = document.getElementById("selFilterStatus")?.value || "";
+          render();
+        });
+        document.getElementById("btnResetFilter")?.addEventListener("click", () => {
+          filterQ = ""; filterMethod = ""; filterStatus = ""; render();
+        });
+        document.getElementById("btnExportCsv")?.addEventListener("click", () => exportCsv(Demo.loadDB()));
+
+        // Bulk Checkboxes
+        const chkAll = document.getElementById("chkAllPending");
+        const bulkBtn = document.getElementById("btnBulkApprove");
+        const selCnt = document.getElementById("selCnt");
+        const syncChk = () => {
+          const cnt = document.querySelectorAll(".pending-chk:checked").length;
+          if (selCnt) selCnt.textContent = String(cnt);
+          if (bulkBtn) bulkBtn.disabled = cnt === 0;
+        };
+        chkAll?.addEventListener("change", () => {
+          document.querySelectorAll(".pending-chk").forEach(c => { c.checked = chkAll.checked; });
+          syncChk();
+        });
+        document.querySelectorAll(".pending-chk").forEach(c => c.addEventListener("change", syncChk));
+        bulkBtn?.addEventListener("click", () => {
+          const ids = Array.from(document.querySelectorAll(".pending-chk:checked")).map(c => Number(c.value));
+          const db = Demo.loadDB();
+          let count = 0;
+          ids.forEach((id) => {
+            const r = db.registrations.find(x => x.id === id && x.status === "pending");
+            if (r) {
+              r.status = "approved"; r.verification_mode = "manual_trx"; r.admin_note = "Bulk Selected Approve";
+              Demo.addAudit(db, { reg_id: r.reg_id, action_type: "BULK_MANUAL_APPROVE", old_status: "pending", new_status: "approved", amount: r.total_amount, trx_id: r.trx_id || "NO-TRX", actor_name: session.name, details: "Bulk selected approve" });
+              count++;
+            }
+          });
+          Demo.saveDB(db);
+          showFlash(`মোট ${count}টি পেন্ডিং নিবন্ধন একসাথে Approved হয়েছে।`, "success");
+          render();
+        });
+
+        // Row buttons
+        document.querySelectorAll("[data-detail-id]").forEach(b => b.addEventListener("click", () => openDetailModal(Number(b.dataset.detailId))));
+        document.querySelectorAll("[data-status-id]").forEach(b => b.addEventListener("click", () => updateStatus(Number(b.dataset.statusId), b.dataset.statusVal, "")));
+        document.querySelectorAll("[data-delete-id]").forEach(b => b.addEventListener("click", () => {
+          if (!confirm("এই রেকর্ডটি মুছে ফেলতে চান?")) return;
+          const id = Number(b.dataset.deleteId);
+          const db = Demo.loadDB();
+          const rec = db.registrations.find(x => x.id === id);
+          if (rec && rec.status !== "approved") {
+            db.registrations = db.registrations.filter(x => x.id !== id);
+            Demo.addAudit(db, { reg_id: rec.reg_id, action_type: "DELETED", old_status: rec.status, new_status: "deleted", amount: rec.total_amount, trx_id: rec.trx_id || "NO-TRX", actor_name: session.name, details: "Deleted by admin" });
+            Demo.saveDB(db);
+            showFlash(`${rec.reg_id} মুছে ফেলা হয়েছে।`, "warning");
+            render();
+          }
+        }));
+
+        // Bulk TrxID paste
+        document.getElementById("btnBulkTrxMatch")?.addEventListener("click", () => {
+          const raw = (document.getElementById("bulkTrxTextarea")?.value || "").trim();
+          const tokens = raw.split(/[\r\n,;|\s]+/).map(t => Demo.normalizeTrx(t)).filter(t => t.length >= 6);
+          const set = new Set(tokens);
+          const db = Demo.loadDB();
+          let matched = 0;
+          db.registrations.forEach((r) => {
+            if (r.status === "pending" && r.trx_id && set.has(Demo.normalizeTrx(r.trx_id))) {
+              r.status = "approved"; r.verification_mode = "bulk_trx"; r.admin_note = "Bulk TrxID Matched";
+              Demo.addAudit(db, { reg_id: r.reg_id, action_type: "BULK_TRX_APPROVE", old_status: "pending", new_status: "approved", amount: r.total_amount, trx_id: r.trx_id, actor_name: session.name, details: "Bulk TrxID Match" });
+              matched++;
+            }
+          });
+          Demo.saveDB(db);
+          showFlash(matched > 0 ? `মোট ${matched}টি নিবন্ধন Approved হয়েছে।` : "কোনো পেন্ডিং TrxID মেলেনি।", matched > 0 ? "success" : "warning");
+          render();
+        });
+
+        // CSV Demo Matcher
+        document.getElementById("btnCsvDemoMatch")?.addEventListener("click", () => {
+          const file = document.getElementById("csvDemoFile")?.files?.[0];
+          if (!file) { showFlash("অনুগ্রহ করে একটি CSV ফাইল বাছাই করুন।", "warning"); return; }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const text = String(reader.result || "").toUpperCase();
+            const db = Demo.loadDB();
+            let matched = 0;
+            db.registrations.forEach((r) => {
+              if (r.status !== "pending") return;
+              const last9 = Demo.digitsOnly(r.phone).slice(-9);
+              if ((r.trx_id && text.includes(r.trx_id.toUpperCase())) || (last9 && text.includes(last9))) {
+                r.status = "approved"; r.verification_mode = "auto_csv"; r.admin_note = "Auto-CSV Matched";
+                Demo.addAudit(db, { reg_id: r.reg_id, action_type: "AUTO_CSV_APPROVE", old_status: "pending", new_status: "approved", amount: r.total_amount, trx_id: r.trx_id || "CSV-REF", actor_name: session.name, details: "CSV statement matched" });
+                matched++;
+              }
+            });
+            Demo.saveDB(db);
+            showFlash(matched > 0 ? `CSV ম্যাচ সম্পন্ন! ${matched}টি নিবন্ধন Approved হয়েছে।` : "CSV ফাইলের সাথে কোনো পেন্ডিং নিবন্ধন মেলেনি।", matched > 0 ? "success" : "warning");
+            render();
+          };
+          reader.readAsText(file);
+        });
+
+        // Archive actions
+        document.getElementById("btnAdminUploadArc")?.addEventListener("click", async () => {
+          const file = document.getElementById("arcFile")?.files?.[0];
+          if (!file) { showFlash("অনুগ্রহ করে একটি ছবি দিন।", "warning"); return; }
+          const dataUrl = await Demo.compressImageToDataUrl(file, 900, 0.72);
+          const db = Demo.loadDB();
+          db.memories.unshift({
+            id: db.nextMemId++,
+            author_name: session.name,
+            batch: (document.getElementById("arcBatch")?.value || "").trim() || "অফিশিয়াল আর্কাইভ",
+            caption: (document.getElementById("arcCap")?.value || "").trim() || "৬০ বছরের ঐতিহ্য আর্কাইভ",
+            image_path: dataUrl,
+            status: "approved",
+            created_at: Demo.nowFormatted()
+          });
+          Demo.saveDB(db);
+          showFlash("ছবিটি আর্কাইভে প্রকাশিত হয়েছে।", "success");
+          render();
+        });
+        document.querySelectorAll("[data-mem-act]").forEach(b => b.addEventListener("click", () => {
+          const id = Number(b.dataset.memId), act = b.dataset.memAct;
+          const db = Demo.loadDB();
+          if (act === "delete") db.memories = db.memories.filter(m => m.id !== id);
+          else {
+            const item = db.memories.find(m => m.id === id);
+            if (item) item.status = act;
+          }
+          Demo.saveDB(db);
+          showFlash("আর্কাইভ আপডেট হয়েছে।", "success");
+          render();
+        }));
+
+        // Security & Portal Toggle
+        document.getElementById("btnTogglePortal")?.addEventListener("click", () => {
+          const db = Demo.loadDB();
+          db.portal = db.portal || { manual_closed: false, close_message: "" };
+          db.portal.manual_closed = !db.portal.manual_closed;
+          db.portal.close_message = (document.getElementById("inpCloseMsg")?.value || "").trim();
+          Demo.saveDB(db);
+          showFlash(db.portal.manual_closed ? "নিবন্ধন ফর্ম বন্ধ করা হয়েছে।" : "নিবন্ধন ফর্ম চালু করা হয়েছে।", db.portal.manual_closed ? "warning" : "success");
+          render();
+        });
+        document.getElementById("btnSavePass")?.addEventListener("click", () => {
+          const db = Demo.loadDB();
+          const c = document.getElementById("curPass").value, n = document.getElementById("newPass").value, f = document.getElementById("cnfPass").value;
+          if (c !== db.admin.password) { showFlash("বর্তমান পাসওয়ার্ড সঠিক নয়।", "danger"); return; }
+          if (n.length < 8 || n !== f) { showFlash("নতুন পাসওয়ার্ড ন্যূনতম ৮ অক্ষর হতে হবে এবং মিলতে হবে।", "danger"); return; }
+          db.admin.password = n;
+          Demo.saveDB(db);
+          showFlash("পাসওয়ার্ড পরিবর্তন হয়েছে।", "success");
+          render();
+        });
+        document.getElementById("btnResetDemoDb")?.addEventListener("click", () => {
+          if (!confirm("সব ডেমো ডাটা রিসেট করতে চান?")) return;
+          Demo.resetDB();
+          showFlash("ডেমো ডাটা রিসেট করা হয়েছে।", "info");
+          render();
+        });
+      }
+
+      document.querySelectorAll("#adminTabs [data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll("#adminTabs .nav-link").forEach(b => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      document.getElementById("btnAdminLogout").addEventListener("click", () => {
+        Demo.clearAdminSession();
+        window.location.href = "login.html?logged_out=1";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
